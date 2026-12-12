@@ -175,3 +175,9 @@ else {
   paint();
   applyLink();
 }
+
+const gates = [...document.querySelectorAll('.gate-list input')];
+document.querySelector('.gate-list').addEventListener('change', () => {
+  const reviewed = gates.filter((gate) => gate.checked).length;
+  byId('gate-status').value = `Отмечено ${reviewed} из ${gates.length}`;
+});
