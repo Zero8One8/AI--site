@@ -1,23 +1,55 @@
 const modes = {
   edit: { project: 'Выше облаков', layer: 'ПРЕДПРОСМОТР', track: 'Звук', tip: 'Передвигай ползунок на дорожках, чтобы сменить момент в кадре.' },
-  glow: { project: 'Световой акцент', layer: 'ЭФФЕКТ СВЕТА', track: 'Свет', tip: 'Под кадром появился ползунок силы свечения.' },
-  cartoon: { project: 'История ветра', layer: 'СЦЕНА МУЛЬТФИЛЬМА', track: 'Голос', tip: 'На таймлайне видны дорожки сцен и голоса персонажа.' },
+  glow: { project: 'Свечение тела', layer: 'ВИЗУАЛЬНЫЕ ЭФФЕКТЫ', track: 'Свет', tip: 'Выбери центры, ладони или импульс. Нажми «Без эффекта», чтобы сравнить.' },
+  cartoon: { project: 'Фонарь Лины', layer: 'АНИМАЦИОННАЯ СЦЕНА', track: 'Сцены', tip: 'Запусти сцену или переключи планы камеры вручную.' },
 };
+const shots = [
+  { start: 0, zoom: 1.03, point: [50, 46], flame: [37, 81], caption: 'Среди скал Лина замечает, что фонарь загорается сам.' },
+  { start: 6, zoom: 1.03, point: [54, 48], flame: [55, 76], caption: 'Лина замечает: свет тянется к старому мосту.', bridge: true },
+  { start: 11, zoom: 2.36, point: [53, 90], flame: [55, 76], caption: 'Фонарь вспыхивает. Теперь понятно, куда идти.', bridge: true },
+];
 const byId = (id) => document.getElementById(id);
 const viewer = byId('viewer');
 const scrub = byId('scrub');
 const play = byId('play');
 const glow = byId('glow');
 const modeButtons = document.querySelectorAll('.feature');
+const shotButtons = document.querySelectorAll('[data-seek]');
+const effects = document.querySelectorAll('[data-effect][type="button"]');
+const compare = byId('compare');
 const duration = Number(scrub.max);
 let position = Number(scrub.value);
 let animation;
 let lastFrame;
+let activeShot;
 
 function paint() {
   byId('clock').textContent = `00:${String(Math.floor(position)).padStart(2, '0')} / 00:${duration}`;
   scrub.parentElement.style.setProperty('--position', `${position / duration * 100}%`);
   viewer.style.setProperty('--frame-zoom', 1 + position / duration * 0.14);
+  viewer.style.setProperty('--pulse', 0.75 + (Math.sin(position * 8) + 1) * 0.3);
+  if (viewer.dataset.mode !== 'cartoon') return;
+  const shot = shots.findLast((item) => item.start <= position);
+  if (shot !== activeShot) {
+    activeShot = shot;
+    viewer.style.setProperty('--camera-point', shot.point.map((value) => `${value}%`).join(' '));
+    byId('cartoon-bridge').hidden = !shot.bridge;
+    byId('cartoon-image').hidden = Boolean(shot.bridge);
+    byId('scene-caption').textContent = shot.caption;
+    shotButtons.forEach((button) => button.setAttribute('aria-pressed', String(Number(button.dataset.seek) === shot.start)));
+  }
+  const zoom = shot.zoom + (position - shot.start) * 0.022;
+  viewer.style.setProperty('--camera', zoom);
+  const [x, y] = shot.flame.map((value, index) => shot.point[index] + (value - shot.point[index]) * zoom);
+  viewer.style.setProperty('--flame-x', `${x}%`);
+  viewer.style.setProperty('--flame-y', `${y}%`);
+  viewer.style.setProperty('--flame-strength', 0.58 + Math.sin(position * 4) * 0.2);
+}
+
+function seek(seconds) {
+  position = seconds;
+  scrub.value = seconds;
+  paint();
 }
 
 function pause() {
@@ -29,12 +61,41 @@ function pause() {
 }
 
 function advance(timestamp) {
-  position = Math.min(duration, position + (timestamp - (lastFrame ?? timestamp)) / 1000);
+  seek(Math.min(duration, position + (timestamp - (lastFrame ?? timestamp)) / 1000));
   lastFrame = timestamp;
-  scrub.value = position;
-  paint();
   if (position >= duration) pause();
   else animation = requestAnimationFrame(advance);
+}
+
+function showOriginal(show) {
+  viewer.classList.toggle('show-original', show);
+  compare.setAttribute('aria-pressed', String(show));
+  compare.textContent = show ? 'Показать эффект' : 'Без эффекта';
+}
+
+function setMode(mode, scroll) {
+  const selected = modes[mode];
+  if (viewer.dataset.mode !== mode) {
+    pause();
+    viewer.dataset.mode = mode;
+    byId('project').textContent = `Проект / ${selected.project}`;
+    byId('layer').textContent = selected.layer;
+    byId('track-label').textContent = selected.track;
+    byId('mode-tip').textContent = selected.tip;
+    byId('effect-tools').hidden = mode !== 'glow';
+    byId('effect-photo').hidden = mode !== 'glow';
+    byId('cartoon-image').hidden = true;
+    byId('cartoon-bridge').hidden = true;
+    activeShot = undefined;
+    byId('cartoon-tools').hidden = mode !== 'cartoon';
+    byId('scene-caption').hidden = mode !== 'cartoon';
+    byId('still').hidden = mode !== 'edit';
+    modeButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
+    seek(mode === 'cartoon' ? 0 : 4);
+  }
+  if (scroll) {
+    viewer.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  }
 }
 
 play.addEventListener('click', () => {
@@ -42,36 +103,75 @@ play.addEventListener('click', () => {
     pause();
     return;
   }
-  if (position >= duration) position = 0;
+  if (position >= duration) seek(0);
   play.firstElementChild.textContent = 'Ⅱ';
   play.setAttribute('aria-label', 'Поставить демонстрацию на паузу');
   animation = requestAnimationFrame(advance);
 });
 byId('reset').addEventListener('click', () => {
   pause();
-  position = 0;
-  scrub.value = 0;
-  paint();
+  seek(0);
 });
-scrub.addEventListener('input', () => {
-  position = Number(scrub.value);
-  paint();
-});
+scrub.addEventListener('input', () => seek(Number(scrub.value)));
 glow.addEventListener('input', () => {
+  showOriginal(false);
   viewer.style.setProperty('--glow', Number(glow.value) / 100);
   byId('glow-value').value = `${glow.value}%`;
 });
-modeButtons.forEach((button) => button.addEventListener('click', () => {
-  const mode = button.dataset.mode;
-  const selected = modes[mode];
-  viewer.dataset.mode = mode;
-  byId('project').textContent = `Проект / ${selected.project}`;
-  byId('layer').textContent = selected.layer;
-  byId('track-label').textContent = selected.track;
-  byId('mode-tip').textContent = selected.tip;
-  byId('intensity').hidden = mode !== 'glow';
-  byId('still').hidden = mode === 'cartoon';
-  modeButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
-  viewer.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+compare.addEventListener('click', () => showOriginal(compare.getAttribute('aria-pressed') !== 'true'));
+effects.forEach((button) => button.addEventListener('click', () => {
+  byId('light').dataset.effect = button.dataset.effect;
+  effects.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+  showOriginal(false);
 }));
-paint();
+shotButtons.forEach((button) => button.addEventListener('click', () => {
+  pause();
+  seek(Number(button.dataset.seek));
+}));
+modeButtons.forEach((button) => button.addEventListener('click', () => setMode(button.dataset.mode, true)));
+
+const links = { '#effects': 'glow', '#cartoon': 'cartoon' };
+function applyLink() {
+  const mode = links[location.hash];
+  if (mode) requestAnimationFrame(() => setMode(mode, true));
+}
+document.querySelectorAll('a[href="#effects"],a[href="#cartoon"]').forEach((link) => {
+  link.addEventListener('click', (event) => {
+    if (location.hash === link.hash) {
+      event.preventDefault();
+      setMode(links[link.hash], true);
+    }
+  });
+});
+window.addEventListener('hashchange', applyLink);
+
+const scriptText = byId('script-text');
+const feedback = byId('script-feedback');
+byId('script-example').addEventListener('click', () => {
+  scriptText.setCustomValidity('');
+  scriptText.value = 'Я думал, что на этой тропе фонарь не пригодится.\nНа первом перевале поднялся туман, и через десять минут тропа исчезла.\nПоказываю на своих кадрах, как я нашёл ориентир и вышел обратно.';
+  feedback.hidden = true;
+  scriptText.focus();
+});
+scriptText.addEventListener('input', () => {
+  feedback.hidden = true;
+  scriptText.setCustomValidity('');
+});
+byId('script-form').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const opening = scriptText.value.trim().split(/\r?\n/, 1)[0];
+  if (!opening) {
+    scriptText.setCustomValidity('Вставь хотя бы первую строку сценария.');
+    scriptText.reportValidity();
+    return;
+  }
+  const excerpt = opening.length > 190 ? `${opening.slice(0, 190)}…` : opening;
+  byId('script-opening').textContent = `Твоё начало: «${excerpt}». Проверь, понятно ли из него, зачем зрителю досматривать.`;
+  feedback.hidden = false;
+  feedback.focus();
+});
+if (!location.hash) setMode('glow', false);
+else {
+  paint();
+  applyLink();
+}

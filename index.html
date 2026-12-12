@@ -6,14 +6,14 @@
 <meta name="description" content="AI Content Studio — монтаж своих кадров, эффекты света и мультфильмы.">
 <title>AI Content Studio — Монтаж в твоём стиле</title>
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css">
-<script src="studio.js" defer></script>
+<link rel="stylesheet" href="styles.css?v=2">
+<script src="studio.js?v=2" defer></script>
 </head>
 <body>
 <header class="site-header">
   <div class="shell nav">
     <a href="./" class="brand"><img src="assets/mark.svg" width="35" height="35" alt=""><span>AI Content <strong>Studio</strong></span></a>
-    <nav aria-label="Разделы сайта"><a href="#modes">Возможности</a><a href="#workflow">Как это работает</a></nav>
+    <nav aria-label="Разделы сайта"><a href="#method">Методика сценариев</a><a href="#effects">Визуальные эффекты</a><a href="#cartoon">Мультфильм</a></nav>
     <a class="button nav-button" href="#preview">К демо <span aria-hidden="true">↗</span></a>
   </div>
 </header>
@@ -23,18 +23,40 @@
       <p class="eyebrow"><span></span> ВИДЕОСТУДИЯ</p>
       <h1>Монтаж<br>в твоём <em>стиле.</em></h1>
       <p class="lede">Собирай ролики из своих кадров, настраивай эффекты света и создавай мультфильмы с озвучкой в одной студии.</p>
-      <div class="actions"><a class="button primary" href="#modes">Попробовать интерфейс <span aria-hidden="true">↗</span></a><small>Визуальное демо без входа</small></div>
+      <div class="actions"><a class="button primary" href="#effects">Попробовать эффекты <span aria-hidden="true">↗</span></a><a class="method-link" href="#method">Есть свой сценарий? Разобрать по методике ↓</a><small>Визуальное демо без входа</small></div>
     </div>
     <div class="editor" aria-label="Визуальный макет студии">
       <div class="editor-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span id="project">Проект / Выше облаков</span><span id="format">16:9</span></div>
       <div class="viewer" id="viewer" data-mode="edit">
         <img src="assets/alpine.webp" width="1440" height="810" fetchpriority="high" id="still" alt="Путешественник в красной куртке смотрит на горы">
-        <div class="light" aria-hidden="true"></div>
-        <div class="cartoon" aria-hidden="true"><i></i><b></b><strong>История<br>ветра</strong></div>
+        <img class="mode-image effects-image" id="effect-photo" src="assets/energy.webp" width="1280" height="720" alt="Танцовщица в полутёмной студии" hidden>
+        <div class="light" id="light" data-effect="centers" aria-hidden="true">
+          <span class="halo"></span><span class="orb crown"></span><span class="orb chest"></span><span class="orb belly"></span><span class="orb left-hand"></span><span class="orb right-hand"></span><span class="ring"></span>
+        </div>
+        <img class="mode-image cartoon-image" id="cartoon-image" src="assets/lantern.webp" width="1280" height="720" alt="Героиня в жёлтой куртке с фонарём в заснеженном ущелье" hidden>
+        <img class="mode-image cartoon-image" id="cartoon-bridge" src="assets/lantern-bridge.webp" width="1280" height="720" alt="Лина в профиль поднимает фонарь и смотрит на каменный мост" hidden>
+        <span class="lantern-light" aria-hidden="true"></span>
+        <span class="scene-caption" id="scene-caption" hidden>Лина замечает, что фонарь указывает дорогу.</span>
         <span class="frame-label" id="layer">ПРЕДПРОСМОТР</span>
         <div class="focus-corners" aria-hidden="true"></div>
-        <label class="intensity" id="intensity" hidden>Сила свечения <input id="glow" type="range" min="0" max="100" value="68"><output id="glow-value" for="glow">68%</output></label>
+
       </div>
+      <section class="mode-tools" id="effect-tools" aria-label="Настройки визуальных эффектов" hidden>
+        <div class="tool-buttons" role="group" aria-label="Вид свечения">
+          <button class="chip" type="button" data-effect="centers" aria-pressed="true">Центры</button>
+          <button class="chip" type="button" data-effect="hands" aria-pressed="false">Ладони</button>
+          <button class="chip" type="button" data-effect="pulse" aria-pressed="false">Импульс</button>
+          <button class="chip compare" id="compare" type="button" aria-pressed="false">Без эффекта</button>
+        </div>
+        <label class="intensity">Сила свечения <input id="glow" type="range" min="0" max="100" value="78"><output id="glow-value" for="glow">78%</output></label>
+      </section>
+      <section class="mode-tools" id="cartoon-tools" aria-label="Камера мультфильма" hidden>
+        <div class="tool-buttons" role="group" aria-label="Планы камеры">
+          <button class="chip" type="button" data-seek="0" aria-pressed="true">Средний план</button>
+          <button class="chip" type="button" data-seek="6" aria-pressed="false">Ракурс сбоку</button>
+          <button class="chip" type="button" data-seek="11" aria-pressed="false">Деталь</button>
+        </div>
+      </section>
       <div class="transport">
         <button type="button" id="play" class="play" aria-label="Запустить демонстрацию"><span aria-hidden="true">▶</span></button>
         <button type="button" id="reset" class="reset" aria-label="Вернуться к началу">↶</button>
@@ -57,8 +79,34 @@
     <div class="section-heading"><h2 id="modes-title">Три способа начать</h2><p id="mode-tip" aria-live="polite">Выбери режим, чтобы изменить кадр и дорожки в демо.</p></div>
     <div class="features" role="group" aria-label="Режимы студии">
       <button class="feature" type="button" data-mode="edit" aria-pressed="true"><span class="feature-icon" aria-hidden="true">▥</span><span><strong>Монтаж своих кадров</strong><small>Пресеты, кадрирование и субтитры</small></span><span class="arrow" aria-hidden="true">↗</span></button>
-      <button class="feature" type="button" data-mode="glow" aria-pressed="false"><span class="feature-icon" aria-hidden="true">✧</span><span><strong>Эффекты света</strong><small>Свечение тела и отдельных точек</small></span><span class="arrow" aria-hidden="true">↗</span></button>
-      <button class="feature" type="button" data-mode="cartoon" aria-pressed="false"><span class="feature-icon" aria-hidden="true">◈</span><span><strong>Мультфильмы</strong><small>Сцены, музыка и озвучка на русском и английском</small></span><span class="arrow" aria-hidden="true">↗</span></button>
+      <button class="feature" id="effects" type="button" data-mode="glow" aria-pressed="false"><span class="feature-icon" aria-hidden="true">✧</span><span><strong>Эффекты света</strong><small>Свечение тела и отдельных точек</small></span><span class="arrow" aria-hidden="true">↗</span></button>
+      <button class="feature" id="cartoon" type="button" data-mode="cartoon" aria-pressed="false"><span class="feature-icon" aria-hidden="true">◈</span><span><strong>Мультфильмы</strong><small>Сцены, музыка и озвучка на русском и английском</small></span><span class="arrow" aria-hidden="true">↗</span></button>
+    </div>
+  </section>
+  <section class="shell method" id="method" aria-labelledby="method-title">
+    <div class="section-heading"><h2 id="method-title">Разбери свой сценарий</h2><p>Редакционная методика студии · от обещания зрителю до монтажа</p></div>
+    <div class="method-grid">
+      <div class="method-notes">
+        <h3>Начни с обещания и упаковки</h3>
+        <p>Определи, для кого ролик и зачем досматривать. Придумай хотя бы три заголовка и две идеи обложки. Финал должен выполнить обещание из заголовка.</p>
+        <details open><summary>8 вопросов перед запуском</summary><p><strong>Аудитория</strong> — кому это важно? <strong>Идея</strong> — что здесь интересно? <strong>Упаковка</strong> — почему откроют? <strong>Обещание</strong> — что получат? <strong>Доказательство</strong> — чем подтвердить? <strong>История</strong> — почему досмотрят? <strong>WOW</strong> — какой кадр запомнят? <strong>Цель</strong> — что зритель сделает после?</p></details>
+        <details><summary>9 частей истории</summary><p>Зацепка → контекст → первая польза → развитие → новый повод смотреть → углубление → второй повод смотреть → развязка с ответом → следующий шаг.</p></details>
+      </div>
+      <form class="method-lab" id="script-form">
+        <label for="script-text">Твой сценарий или черновик</label>
+        <textarea id="script-text" rows="5" maxlength="6000" placeholder="Вставь текст или открой пример ниже" required></textarea>
+        <div class="method-actions">
+          <button type="submit" class="button primary">Открыть подсказки</button>
+          <button type="button" class="button" id="script-example">Подставить пример</button>
+        </div>
+        <div id="script-feedback" class="script-feedback" tabindex="-1" hidden>
+          <h3>Два пути для твоего сценария</h3>
+          <p id="script-opening"></p>
+          <ul><li><strong>Сразу к сути.</strong> Если первые строки долго объясняют тему, начни с результата или самого сильного кадра. Контекст добавь следом.</li><li><strong>Сохранить интригу.</strong> Если зацепка уже есть, оставь её и добавь в середине новое открытие, поворот или наглядное доказательство. Проверь, что финал отвечает на начальный вопрос.</li></ul>
+          <p>Затем отметь к каждой ключевой сцене, что зритель увидит и услышит. Для реальных утверждений укажи кадр или источник, который их подтверждает.</p>
+        </div>
+        <small>Текст остаётся в открытой вкладке. Подсказки — редакторский чек-лист.</small>
+      </form>
     </div>
   </section>
   <section class="shell workflow" id="workflow" aria-labelledby="workflow-title">
