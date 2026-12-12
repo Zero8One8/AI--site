@@ -192,32 +192,194 @@ document.querySelector('.gate-list').addEventListener('change', () => {
 });
 
 const styleDemos = {
-  glass: ['Glass', 'ПОДГОТОВКА', 'Найти маршрут', 'Полупрозрачный заголовок поверх записи. В студии можно менять его палитру, прозрачность и положение.'],
-  greenscreen: ['Greenscreen', 'ПОКАЗ ЭКРАНА', 'Разбор маршрута', 'Спикер появляется поверх скриншота. Для удаления фона в ролике нужна запись на зелёном фоне.'],
-  card: ['Split Card', 'ШАГ 1 ИЗ 3', 'Выбрать точку старта', 'Скриншот с номером шага и меткой клика сверху, спикер снизу. Время каждой карточки можно менять.'],
-  journal: ['Split Journal', 'ЗАМЕТКА НА ПОЛЯХ', 'Проверить ориентир', 'Журнальная карточка с бумажным фоном и пометкой поверх скриншота.'],
-  motivate: ['Motivate', 'ВЫШЕ ОБЛАКОВ', 'С чего начать', 'Вертикальный монолог с центральным кадром, крупным заголовком и субтитрами.'],
-  ugc: ['UGC', 'ПОЛЕВЫЕ ЗАМЕТКИ', 'Идея для выпуска', 'Окно со спикером и карточка мудборда. Можно настроить палитру оформления.'],
-  animate: ['Animate', 'ПЕРЕБИВКА', 'Открыть карту', 'Карточка с изображением въезжает в кадр. В студии можно менять скорость и палитру.'],
+  glass: {
+    name: 'Glass', kicker: 'СЪЁМКА В ГОРАХ', title: 'Выбрать точку старта',
+    description: 'Стеклянная плашка поверх записи. Для пояснения без смены плана.',
+    image: 'alpine.webp', controls: ['palette', 'accent', 'height', 'opacity'],
+  },
+  greenscreen: {
+    name: 'Greenscreen', kicker: 'РАЗБОР ЭКРАНА', title: 'Маршрут на карте',
+    description: 'Спикер поверх демонстрационного кадра. Для рабочего рендера нужен исходник на зелёном фоне.',
+    image: 'generated-scene.webp', controls: ['palette', 'accent', 'background'],
+  },
+  card: {
+    name: 'Split Card', kicker: 'ИНСТРУКЦИЯ · 1 ИЗ 3', title: 'Открыть нужный кадр',
+    description: 'Скриншот и номер шага сверху, спикер снизу. Метку можно поставить на нужное место.',
+    image: 'alpine.webp', controls: ['palette', 'accent', 'marker', 'markerX', 'markerY'],
+  },
+  journal: {
+    name: 'Split Journal', kicker: 'ПОЛЕВОЙ ЖУРНАЛ', title: 'Запомнить ориентир',
+    description: 'Бумажная карточка с курсивным заголовком и отметкой поверх изображения.',
+    image: 'alpine.webp', controls: ['palette', 'accent', 'marker', 'markerX', 'markerY'],
+  },
+  motivate: {
+    name: 'Motivate', kicker: 'МОНОЛОГ', title: 'Вверх до рассвета',
+    description: 'Центральный кадр, курсивный заголовок и субтитры для вертикального монолога.',
+    image: 'alpine.webp', controls: ['accent', 'size', 'subtitles'],
+  },
+  ugc: {
+    name: 'UGC', kicker: 'ПОДБОРКА КАДРОВ', title: 'Собрать референсы',
+    description: 'Визуальная доска и разговорный кадр. Подходит для разбора примеров и коротких обзоров.',
+    image: 'lantern.webp', controls: ['palette', 'accent', 'background'],
+  },
+  animate: {
+    name: 'Animate', kicker: 'ВИЗУАЛЬНАЯ ПЕРЕБИВКА', title: 'Следующий план',
+    description: 'Карточка въезжает сверху. Длительность влияет на скорость движения.',
+    image: 'generated-scene.webp', controls: ['palette', 'accent', 'speed'],
+  },
+};
+
+const settingsFields = {
+  palette: { label: 'Палитра', type: 'select', values: { soft: 'Мягкая', bold: 'Контрастная', clean: 'Спокойная' } },
+  accent: { label: 'Цвет акцента', type: 'color' },
+  height: { label: 'Плашка сверху вниз', type: 'range', min: 0, max: 100, step: 1, unit: '%' },
+  opacity: { label: 'Непрозрачность', type: 'range', min: 20, max: 100, step: 1, unit: '%' },
+  background: { label: 'Изображение сцены', type: 'select', values: { 'alpine.webp': 'Горы', 'generated-scene.webp': 'Город', 'lantern.webp': 'Фонарь' } },
+  marker: { label: 'Показать метку', type: 'checkbox' },
+  markerX: { label: 'Метка по горизонтали', type: 'range', min: 0, max: 100, step: 1, unit: '%' },
+  markerY: { label: 'Метка по вертикали', type: 'range', min: 0, max: 100, step: 1, unit: '%' },
+  size: { label: 'Размер заголовка', type: 'range', min: 24, max: 110, step: 1, unit: '' },
+  subtitles: { label: 'Показать субтитры', type: 'checkbox' },
+  speed: { label: 'Длительность въезда', type: 'range', min: 0.1, max: 2, step: 0.01, unit: ' с' },
 };
 const styleShot = byId('style-shot');
-const replay = byId('style-replay');
-function animateCard() {
-  styleShot.classList.remove('moving-card');
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    if (styleShot.dataset.style === 'animate') styleShot.classList.add('moving-card');
-  }));
+const styleButtons = [...document.querySelectorAll('.style-option')];
+const styleTime = byId('style-time');
+const styleFields = byId('style-parameters');
+const styleStates = new Map();
+const accentPalette = { soft: '#e5a8c6', bold: '#c5adfa', clean: '#9fdbbc' };
+let styleName = 'glass';
+let styleAnimation;
+
+function defaultStyle(name) {
+  return {
+    title: styleDemos[name].title, palette: 'soft', accent: name === 'motivate' ? '#ffffff' : accentPalette.soft,
+    height: 67, opacity: 78, background: styleDemos[name].image,
+    marker: true, markerX: 61, markerY: 53, size: 74, subtitles: true, speed: 0.55, time: 1,
+  };
 }
-document.querySelectorAll('.style-option').forEach((button, _, buttons) => button.addEventListener('click', () => {
-  const style = button.dataset.style;
-  const [name, kicker, title, description] = styleDemos[style];
-  styleShot.dataset.style = style;
-  byId('style-label').textContent = `${name} · пример оформления`;
-  byId('style-kicker').textContent = kicker;
-  byId('style-title').textContent = title;
-  byId('style-description').textContent = description;
-  replay.hidden = style !== 'animate';
-  buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
-  if (style === 'animate') animateCard();
-}));
-replay.addEventListener('click', animateCard);
+
+function paintStyle() {
+  const style = styleStates.get(styleName);
+  styleShot.dataset.palette = style.palette;
+  styleShot.dataset.marker = String(style.marker);
+  styleShot.dataset.subtitles = String(style.subtitles);
+  byId('style-title').textContent = style.title;
+  byId('style-example-image').setAttribute('src', 'assets/' + style.background);
+  for (const [property, value] of Object.entries({
+    accent: style.accent, height: `${style.height * 0.67}%`,
+    opacity: style.opacity / 100, 'marker-x': `${style.markerX}%`, 'marker-y': `${style.markerY}%`,
+    'headline-size': style.size / 10, travel: `${-118 * Math.max(0, 1 - style.time / style.speed)}%`,
+  })) styleShot.style.setProperty('--style-' + property, value);
+}
+
+function buildStyleFields() {
+  const style = styleStates.get(styleName);
+  const demo = styleDemos[styleName];
+  styleFields.replaceChildren();
+  for (const field of demo.controls) {
+    const config = settingsFields[field];
+    const label = document.createElement('label');
+    label.className = 'style-field';
+    const caption = document.createElement('span');
+    caption.textContent = styleName === 'motivate' && field === 'accent' ? 'Цвет заголовка' : config.label;
+    label.append(caption);
+    const input = document.createElement(config.type === 'select' ? 'select' : 'input');
+    input.id = 'sample-' + field;
+    if (config.type === 'select') {
+      for (const [value, name] of Object.entries(config.values)) input.add(new Option(name, value));
+    } else input.type = config.type;
+    if (config.type === 'checkbox') {
+      input.checked = style[field];
+      label.classList.add('style-check');
+    } else {
+      input.value = style[field];
+      if (config.type === 'range') {
+        input.min = config.min;
+        input.max = config.max;
+        input.step = config.step;
+        input.value = style[field];
+      }
+    }
+    label.append(input);
+    const output = document.createElement('output');
+    if (config.type === 'range') {
+      output.setAttribute('for', input.id);
+      output.value = style[field] + config.unit;
+      caption.append(output);
+    }
+    input.addEventListener('input', () => {
+      style[field] = config.type === 'checkbox' ? input.checked : config.type === 'range' ? Number(input.value) : input.value;
+      if (field === 'palette') {
+        style.accent = accentPalette[style.palette];
+        byId('sample-accent').value = style.accent;
+      }
+      if (config.type === 'range') output.value = style[field] + config.unit;
+      paintStyle();
+    });
+    styleFields.append(label);
+  }
+}
+
+function selectStyle(name) {
+  cancelAnimationFrame(styleAnimation);
+  styleName = name;
+  if (!styleStates.has(name)) styleStates.set(name, defaultStyle(name));
+  const style = styleStates.get(name);
+  const demo = styleDemos[name];
+  styleShot.dataset.style = name;
+  styleShot.classList.remove('style-original');
+  byId('style-original').setAttribute('aria-pressed', 'false');
+  byId('style-original').textContent = 'Исходный кадр';
+  byId('style-motion').hidden = name !== 'animate';
+  styleTime.value = style.time;
+  byId('style-label').textContent = demo.name;
+  byId('style-kicker').textContent = demo.kicker;
+  byId('style-description').textContent = demo.description;
+  byId('style-headline').value = style.title;
+  styleButtons.forEach((item) => item.setAttribute('aria-pressed', String(item.dataset.style === name)));
+  buildStyleFields();
+  paintStyle();
+}
+
+styleButtons.forEach((button) => button.addEventListener('click', () => selectStyle(button.dataset.style)));
+byId('style-headline').addEventListener('input', (event) => {
+  styleStates.get(styleName).title = event.currentTarget.value;
+  paintStyle();
+});
+byId('style-reset').addEventListener('click', () => {
+  styleStates.delete(styleName);
+  selectStyle(styleName);
+  byId('style-reset').focus();
+});
+byId('style-original').addEventListener('click', (event) => {
+  const button = event.currentTarget;
+  const show = button.getAttribute('aria-pressed') !== 'true';
+  styleShot.classList.toggle('style-original', show);
+  button.setAttribute('aria-pressed', String(show));
+  button.textContent = show ? 'Показать оформление' : 'Исходный кадр';
+});
+styleTime.addEventListener('input', () => {
+  cancelAnimationFrame(styleAnimation);
+  styleStates.get(styleName).time = Number(styleTime.value);
+  paintStyle();
+});
+byId('style-replay').addEventListener('click', () => {
+  cancelAnimationFrame(styleAnimation);
+  const item = styleStates.get('animate');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    item.time = item.speed;
+    styleTime.value = item.time;
+    paintStyle();
+    return;
+  }
+  const start = performance.now();
+  function update(timestamp) {
+    item.time = Math.min(item.speed, (timestamp - start) / 1000);
+    styleTime.value = item.time;
+    paintStyle();
+    if (item.time < item.speed) styleAnimation = requestAnimationFrame(update);
+  }
+  styleAnimation = requestAnimationFrame(update);
+});
+selectStyle('glass');

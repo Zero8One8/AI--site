@@ -6,8 +6,8 @@
 <meta name="description" content="FrameMetodStudio — редакционная методика, AI-генерация и аватары, монтаж, согласование и публикация видео.">
 <title>FrameMetodStudio — от идеи до публикации</title>
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=4">
-<script src="studio.js?v=4" defer></script>
+<link rel="stylesheet" href="styles.css?v=5">
+<script src="studio.js?v=5" defer></script>
 </head>
 <body>
 <header class="site-header">
@@ -87,7 +87,7 @@
     </div>
   </section>
   <section class="shell style-catalog" id="effects" aria-labelledby="effect-title">
-    <div class="section-heading"><div><p class="eyebrow"><span></span> МОНТАЖ СВОИХ ЗАПИСЕЙ</p><h2 id="effect-title">Семь стилей монтажа</h2></div><p>Выберите стиль, чтобы увидеть, как он оформляет запись, скриншот или перебивку.</p></div>
+    <div class="section-heading"><div><p class="eyebrow"><span></span> МОНТАЖ СВОИХ ЗАПИСЕЙ</p><h2 id="effect-title">Семь стилей монтажа</h2></div><p>Выберите стиль, настройте оформление и сравните с исходным кадром.</p></div>
     <div class="style-layout">
       <div class="style-buttons" role="group" aria-label="Стили монтажа">
         <button type="button" class="style-option" data-style="glass" aria-pressed="true"><strong>Glass</strong><span>Стеклянные плашки поверх записи</span></button>
@@ -98,17 +98,40 @@
         <button type="button" class="style-option" data-style="ugc" aria-pressed="false"><strong>UGC</strong><span>Разговорная подача и мудборд</span></button>
         <button type="button" class="style-option" data-style="animate" aria-pressed="false"><strong>Animate</strong><span>Движущиеся карточки и перебивки</span></button>
       </div>
-      <div class="style-well">
-        <div class="style-shot" id="style-shot" data-style="glass" aria-hidden="true">
-          <img class="style-speaker" src="assets/ai-presenter.webp" width="768" height="432" loading="lazy" alt="">
-          <div class="style-card">
-            <img src="assets/alpine.webp" width="1440" height="810" loading="lazy" alt="">
-            <div><small id="style-kicker">ПОДГОТОВКА</small><strong id="style-title">Найти маршрут</strong></div>
-            <i class="style-click"></i>
+      <div class="style-workbench">
+        <div class="style-stage">
+          <div class="style-stage-bar">
+            <span id="style-format">Кадр 9:16</span>
+            <button class="chip" id="style-original" type="button" aria-pressed="false">Исходный кадр</button>
           </div>
-          <p class="style-subtitle">Начнём с маршрута.</p>
+          <div class="style-shot" id="style-shot" data-style="glass" aria-hidden="true">
+            <img class="style-speaker" src="assets/ai-presenter.webp" width="768" height="432" alt="">
+            <img class="style-cutout" src="assets/presenter-cutout.webp" alt="" loading="lazy">
+            <div class="style-card">
+              <div class="style-card-label"><small id="style-kicker">СЪЁМКА В ГОРАХ</small><strong id="style-title">Выбрать точку старта</strong></div>
+              <div class="style-visual">
+                <img id="style-example-image" src="assets/alpine.webp" width="1440" height="810" alt="">
+                <i class="style-click"></i>
+              </div>
+              <div class="style-progress" aria-hidden="true"><span></span><span></span><span></span></div>
+            </div>
+            <p class="style-subtitle">Начнём с маршрута.</p>
+          </div>
+          <div class="style-motion" id="style-motion" hidden>
+            <button id="style-replay" class="chip" type="button">Повторить въезд</button>
+            <label>Позиция <input type="range" id="style-time" min="0" max="2" step="0.01" value="1"></label>
+          </div>
         </div>
-        <div class="style-caption"><strong id="style-label">Glass · пример оформления</strong><p id="style-description" aria-live="polite">Полупрозрачный заголовок поверх записи. В студии можно менять его палитру, прозрачность и положение.</p><button id="style-replay" class="chip" type="button" hidden>Повторить анимацию</button></div>
+        <div class="style-inspector">
+          <h3 id="style-label">Glass</h3>
+          <p id="style-description" aria-live="polite">Стеклянная плашка поверх записи.</p>
+          <label class="style-field">Текст заголовка <input type="text" id="style-headline" maxlength="45" value="Выбрать точку старта"></label>
+          <div class="style-parameters" id="style-parameters"></div>
+          <div class="style-inspector-footer">
+            <button id="style-reset" class="chip" type="button">Сбросить настройки</button>
+            <small>Демонстрационный кадр, настройки применяются к нему сразу.</small>
+          </div>
+        </div>
       </div>
     </div>
   </section>
