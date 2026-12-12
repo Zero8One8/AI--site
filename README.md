@@ -4,6 +4,7 @@
 
 - [Методика](https://zero8one8.github.io/AI--site/#method) — упаковка, доказательства, восемь редакционных проверок, девять частей истории и подсказки по своему сценарию.
 - [Инструменты студии](https://zero8one8.github.io/AI--site/#platform) — AI-генерация, аватары, редактура, монтаж и командная работа.
+- [Что бесплатно и как подключить ключи](https://zero8one8.github.io/AI--site/#costs) — оплата, лимиты и подключение внешних сервисов.
 - [Публикация](https://zero8one8.github.io/AI--site/#publishing) — маршрут выпуска в YouTube, Shorts, Instagram Reels и Telegram.
 - [Семь стилей монтажа](https://zero8one8.github.io/AI--site/#effects), [дополнительное свечение](https://zero8one8.github.io/AI--site/#glow-settings) и [мультфильм](https://zero8one8.github.io/AI--site/#cartoon) — интерактивные примеры в браузере.
 

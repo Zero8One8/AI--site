@@ -247,3 +247,35 @@ h2{font-size:clamp(25px,3vw,39px);letter-spacing:-.055em;margin:0}
 .style-inspector-footer small{line-height:1.35}
 @media(max-width:900px){.style-buttons{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:680px){.features{grid-template-columns:1fr}.style-workbench{grid-template-columns:1fr}.style-stage{border-right:0;border-bottom:1px solid #3b3733}.style-shot{width:min(67vw,198px)}.style-option{padding:8px 6px}.style-option strong{font-size:11px}.style-option span{display:none}}
+
+.access-guide{border-top:1px solid var(--line);padding:46px 0 52px;scroll-margin-top:18px}
+.access-heading{display:grid;grid-template-columns:1fr minmax(210px,.62fr);align-items:end;gap:24px;margin-bottom:20px}
+.access-heading .eyebrow{margin-bottom:13px;font-size:10px}
+.access-heading h2{font-size:clamp(34px,5vw,59px);line-height:.98;letter-spacing:-.065em}
+.access-heading>p,.access-overview p,.access-aside p,.access-detail p,.access-detail li{font-size:14px;line-height:1.55;color:#c5b9af}
+.access-heading>p{margin:0;max-width:420px}
+.access-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-bottom:21px}
+.access-overview article{border:1px solid var(--line);border-top:2px solid #b5684d;border-radius:8px;background:#201c19;padding:14px}
+.access-overview h3,.access-aside h3{font-size:17px;margin:0 0 7px}
+.access-overview p{margin:0 0 8px}
+.access-overview a,.access-aside nav a,.access-detail a{color:#ffb395;text-decoration:underline;text-underline-offset:3px}
+.access-overview a,.access-aside nav a{font-size:13px}
+.access-how{display:grid;grid-template-columns:minmax(200px,.55fr) minmax(0,1.45fr);align-items:start;gap:12px}
+.access-aside{padding:15px;border:1px solid var(--line);border-radius:8px;background:#1d1b19}
+.access-aside nav{display:grid;gap:8px;margin:12px 0 16px}
+.access-aside .primary{min-height:40px;max-width:100%;white-space:normal}
+.access-aside p{font-size:12px;margin:10px 0 0}
+.access-instructions{display:grid;gap:7px;min-width:0}
+.access-instructions details{scroll-margin-top:20px;border:1px solid var(--line);border-radius:7px;background:#201d1a;min-width:0}
+.access-instructions details[open]{border-color:#79503f}
+.access-instructions summary{color:var(--ink);padding:12px 14px;cursor:pointer;font-size:14px;font-weight:700}
+.access-instructions summary::marker{color:var(--orange)}
+.access-detail{padding:0 14px 12px;overflow-wrap:anywhere}
+.access-detail ol{margin:0 0 8px;padding-left:21px}
+.access-detail li{padding-left:2px;margin-bottom:5px}
+.access-detail li::marker{color:var(--orange);font-weight:700}
+.access-detail p{margin:7px 0}
+.access-detail strong{color:var(--ink)}
+.access-detail code{font-size:.91em;color:#f8c8b1;background:#36281f;padding:1px 3px;border-radius:3px}
+.access-detail p.access-links{display:flex;flex-wrap:wrap;gap:5px 16px;font-size:12px}
+@media(max-width:760px){.access-heading,.access-overview,.access-how{grid-template-columns:1fr}.access-heading{gap:11px}.access-guide{padding-top:34px}}

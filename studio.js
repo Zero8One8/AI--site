@@ -383,3 +383,17 @@ byId('style-replay').addEventListener('click', () => {
   styleAnimation = requestAnimationFrame(update);
 });
 selectStyle('glass');
+
+function revealAccessInstructions(hash = location.hash) {
+  const id = hash.slice(1);
+  if (!id.startsWith('access-')) return;
+  const instruction = byId(id);
+  if (!(instruction instanceof HTMLDetailsElement) || !instruction.closest('.access-instructions')) return;
+  instruction.open = true;
+  requestAnimationFrame(() => instruction.scrollIntoView({block:'start'}));
+}
+document.querySelectorAll('.access-guide a[href^="#access-"]').forEach((link) => {
+  link.addEventListener('click', () => revealAccessInstructions(link.hash));
+});
+window.addEventListener('hashchange', () => revealAccessInstructions());
+revealAccessInstructions();
