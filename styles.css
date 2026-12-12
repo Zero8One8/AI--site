@@ -279,3 +279,42 @@ h2{font-size:clamp(25px,3vw,39px);letter-spacing:-.055em;margin:0}
 .access-detail code{font-size:.91em;color:#f8c8b1;background:#36281f;padding:1px 3px;border-radius:3px}
 .access-detail p.access-links{display:flex;flex-wrap:wrap;gap:5px 16px;font-size:12px}
 @media(max-width:760px){.access-heading,.access-overview,.access-how{grid-template-columns:1fr}.access-heading{gap:11px}.access-guide{padding-top:34px}}
+
+.hero-panels{padding:31px 0 38px;border-top:1px solid var(--line);scroll-margin-top:18px}
+.hero-panels .eyebrow{margin-bottom:10px;font-size:10px}
+.panel-editor{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(265px,1fr);border:1px solid #3c414b;border-radius:11px;overflow:hidden;background:#1c2028}
+.panel-stage{min-width:0;padding:14px;display:grid;align-content:start;gap:10px}
+.panel-frame{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:16/11;background:radial-gradient(ellipse at 50% 31%,#34465a,#141b29 60%,#101622);border:1px solid #566274;border-radius:8px;cursor:crosshair}
+.panel-frame:after{content:'';position:absolute;z-index:-1;inset:0;background:linear-gradient(0deg,#090e18,transparent 30%),repeating-linear-gradient(90deg,#ffffff07 0 1px,transparent 1px 9%);pointer-events:none}
+.panel-frame>img{position:absolute;width:74%;height:104%;inset:auto 13% -8%;object-fit:contain;object-position:center bottom;pointer-events:none}
+.panel-frame-tag{position:absolute;top:10px;left:10px;background:#121722d9;color:#dae7f3;border:1px solid #8494a349;border-radius:4px;padding:4px 7px;font:9px var(--mono);letter-spacing:.07em}
+#panel-visuals,#panel-markers{position:absolute;inset:0;pointer-events:none}
+.floating-panel{position:absolute;width:29%;transform:translate(-50%,-50%);display:grid;gap:4px;border:1px solid #c3d5f175;border-radius:9px;padding:clamp(6px,1.1vw,14px);background:color-mix(in srgb,var(--panel-color) var(--panel-alpha),transparent);color:#fff;box-shadow:0 11px 25px #08101d75;backdrop-filter:blur(8px);overflow-wrap:anywhere;text-shadow:0 1px 3px #080d17}
+.floating-panel strong{font-size:clamp(12px,1.75vw,24px);line-height:1.1;letter-spacing:-.025em}
+.floating-panel span{font-size:clamp(9px,1vw,14px);line-height:1.2;color:#e8eff8}
+#panel-markers span{position:absolute;display:grid;place-items:center;width:19px;height:19px;transform:translate(-50%,-50%);font:10px var(--mono);color:#e3ebf9;background:#121826;border:1px solid #a3b1c2;border-radius:50%}
+#panel-markers span.selected{background:#ffae8b;color:#1b1320;border-color:#ffd2bc}
+.panel-transport{display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:#dae1ee;font-size:12px}
+.panel-scrubber{display:flex;align-items:center;gap:8px;flex:1;min-width:115px}
+.panel-scrubber input{width:100%;accent-color:#ffab86}
+.panel-inspector{border-left:1px solid #3c414b;padding:13px;min-width:0}
+.panel-inspector label{display:grid;align-content:start;gap:4px;font-size:12px;color:#dce4f0;min-width:0}
+.panel-choose{display:flex;gap:7px;align-items:end;margin-bottom:10px;flex-wrap:wrap}
+.panel-choose label{flex:1;min-width:110px}
+.panel-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 8px}
+.panel-wide{grid-column:1/-1}
+.panel-inspector :is(input:not([type=range]),textarea,select){background:#121926;border:1px solid #495467;border-radius:5px;color:#f1f5fb;width:100%;min-width:0;padding:5px 7px;font:inherit}
+.panel-inspector input[type=color]{height:33px}
+.panel-inspector textarea{resize:vertical}
+.panel-inspector input[type=range]{width:100%;accent-color:#ffab86}
+#panel-alpha-value{font:10px var(--mono);color:#ffb58f}
+.panel-path{margin-top:11px;padding-top:9px;border-top:1px solid #3c414b}
+.panel-path summary{cursor:pointer;font-weight:700;font-size:13px;margin-bottom:7px}
+.panel-path small{display:block;color:#b9c2d1;font-size:11px;line-height:1.45;margin-top:6px}
+.panel-point-actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+.style-shot[data-style=glass] .style-speaker,.style-shot[data-style=motivate] .style-speaker{object-position:43% center}
+.style-card strong{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.style-shot[data-style=glass] .style-card strong{-webkit-line-clamp:2}
+@media(max-width:760px){.panel-editor{grid-template-columns:1fr}.panel-inspector{border-left:0;border-top:1px solid #3c414b}.panel-stage{padding:9px}}
+.panel-editor.is-playing #panel-markers{display:none}
+@media(min-width:761px) and (max-width:1000px){.nav{gap:14px}.nav nav{gap:11px;font-size:12px}}

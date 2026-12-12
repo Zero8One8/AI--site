@@ -6,14 +6,15 @@
 <meta name="description" content="FrameMetodStudio — редакционная методика, AI-генерация и аватары, монтаж, согласование и публикация видео.">
 <title>FrameMetodStudio — от идеи до публикации</title>
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=6">
-<script src="studio.js?v=6" defer></script>
+<link rel="stylesheet" href="styles.css?v=7">
+<script src="studio.js?v=7" defer></script>
+<script src="panels.js" defer></script>
 </head>
 <body>
 <header class="site-header">
   <div class="shell nav">
     <a href="./" class="brand"><img src="assets/mark.svg" width="35" height="35" alt=""><span>FrameMetod<strong>Studio</strong></span></a>
-    <nav aria-label="Разделы сайта"><a href="#method">Методика</a><a href="#platform">Возможности</a><a href="#effects">Стили монтажа</a><a href="#publishing">Публикация</a><a href="#costs">Оплата и ключи</a></nav>
+    <nav aria-label="Разделы сайта"><a href="#method">Методика</a><a href="#platform">Возможности</a><a href="#effects">Стили монтажа</a><a href="#hero-panels">Панели в кадре</a><a href="#publishing">Публикация</a><a href="#costs">Оплата и ключи</a></nav>
     <a class="button nav-button" href="#effects">К демо <span aria-hidden="true">↗</span></a>
   </div>
 </header>
@@ -23,7 +24,7 @@
       <p class="eyebrow"><span></span> ВИДЕОСТУДИЯ ПОЛНОГО ЦИКЛА</p>
       <h1>От идеи<br>до <em>выпуска.</em></h1>
       <p class="lede">Проверь идею по методике. Создай кадры и AI-ведущих или загрузи свои записи. Собери видео, согласуй выпуск и опубликуй его в соцсетях.</p>
-      <div class="actions"><a class="button primary" href="#method">Как работает методика <span aria-hidden="true">↓</span></a><a class="method-link" href="#platform">Посмотреть возможности ↓</a><a class="method-link" href="#costs">Что бесплатно и как подключить ключи ↓</a></div>
+      <div class="actions"><a class="button primary" href="#method">Как работает методика <span aria-hidden="true">↓</span></a><a class="method-link" href="#platform">Посмотреть возможности ↓</a><a class="method-link" href="#costs">Что бесплатно и как подключить ключи ↓</a><a class="method-link" href="#hero-panels">Попробовать панели вокруг героя ↓</a></div>
     </div>
     <div class="editor" aria-label="Визуальный макет студии">
       <div class="editor-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span id="project">Проект / Выше облаков</span><span id="format">16:9</span></div>
@@ -132,6 +133,49 @@
             <small>Демонстрационный кадр, настройки применяются к нему сразу.</small>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+  <section class="shell hero-panels" id="hero-panels" aria-labelledby="hero-panels-title">
+    <div class="section-heading"><div><p class="eyebrow"><span></span> МОНТАЖ ПОВЕРХ ВИДЕО</p><h2 id="hero-panels-title">Панели вокруг героя</h2></div><p>Разместите таблички слева и справа. Подведите их к жесту, раскройте пояснение и уберите в нужный момент.</p></div>
+    <div class="panel-editor">
+      <div class="panel-stage">
+        <div class="panel-frame" id="panel-frame" aria-label="Демонстрационный кадр с табличками">
+          <span class="panel-frame-tag">ПРЕДПРОСМОТР</span>
+          <img src="assets/presenter-cutout.webp" width="620" height="774" alt="Ведущая в студии" loading="lazy">
+          <div id="panel-visuals" aria-hidden="true"></div>
+          <div id="panel-markers" aria-hidden="true"></div>
+        </div>
+        <div class="panel-transport">
+          <button class="chip" id="panel-play" type="button">Воспроизвести</button>
+          <label class="panel-scrubber">Время <input id="panel-time" type="range" min="0" max="8" step=".05" value="3"></label>
+          <output id="panel-clock" for="panel-time">3,00 / 8 с</output>
+        </div>
+      </div>
+      <div class="panel-inspector">
+        <div class="panel-choose">
+          <label>Табличка<select id="panel-selection"></select></label>
+          <button type="button" class="chip" id="panel-add">Добавить</button><button type="button" class="chip" id="panel-remove">Удалить</button>
+        </div>
+        <div class="panel-fields">
+          <label class="panel-wide">Заголовок <input id="panel-title" type="text" maxlength="48"></label>
+          <label class="panel-wide">Информация <textarea id="panel-body" rows="2" maxlength="120"></textarea></label>
+          <label>Цвет <input id="panel-color" type="color"></label>
+          <label>Непрозрачность <input id="panel-alpha" type="range" min="0" max="100"><output id="panel-alpha-value"></output></label>
+          <label>Показать с <input id="panel-start" type="number" min="0" max="7.9" step=".1"></label>
+          <label>Скрыть на <input id="panel-end" type="number" min=".1" max="8" step=".1"></label>
+        </div>
+        <details open class="panel-path">
+          <summary>Маршрут</summary>
+          <div class="panel-fields">
+            <label class="panel-wide">Точка <select id="panel-point"></select></label>
+            <label>Момент, % <input id="panel-point-at" type="number" min="0" max="100" step="1"></label>
+            <label>Горизонталь, % <input id="panel-point-x" type="number" min="0" max="100" step="1"></label>
+            <label>Вертикаль, % <input id="panel-point-y" type="number" min="0" max="100" step="1"></label>
+          </div>
+          <div class="panel-point-actions"><button type="button" class="chip" id="panel-point-add">Добавить точку</button><button type="button" class="chip" id="panel-point-remove">Удалить точку</button></div>
+          <small>Нажмите на кадр, чтобы переставить выбранную точку. В рабочей студии табличку также можно привязать к отмеченной детали руки.</small>
+        </details>
       </div>
     </div>
   </section>
