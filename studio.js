@@ -1,6 +1,6 @@
 const modes = {
   edit: { project: 'Выше облаков', layer: 'ПРЕДПРОСМОТР', track: 'Звук', tip: 'Передвигай ползунок на дорожках, чтобы сменить момент в кадре.' },
-  glow: { project: 'Свечение тела', layer: 'ВИЗУАЛЬНЫЕ ЭФФЕКТЫ', track: 'Свет', tip: 'Выбери центры, ладони или импульс. Нажми «Без эффекта», чтобы сравнить.' },
+  glow: { project: 'Свечение тела', layer: 'ДОПОЛНИТЕЛЬНЫЙ СЛОЙ', track: 'Свет', tip: 'Выберите точки для подсветки и сравните результат с исходным кадром.' },
   cartoon: { project: 'Фонарь Лины', layer: 'АНИМАЦИОННАЯ СЦЕНА', track: 'Сцены', tip: 'Запусти сцену или переключи планы камеры вручную.' },
 };
 const shots = [
@@ -15,7 +15,7 @@ const play = byId('play');
 const glow = byId('glow');
 const modeButtons = document.querySelectorAll('.feature');
 const shotButtons = document.querySelectorAll('[data-seek]');
-const effects = document.querySelectorAll('[data-effect][type="button"]');
+const chakraControls = [...document.querySelectorAll('.chakra-controls input')];
 const compare = byId('compare');
 const duration = Number(scrub.max);
 let position = Number(scrub.value);
@@ -27,7 +27,6 @@ function paint() {
   byId('clock').textContent = `00:${String(Math.floor(position)).padStart(2, '0')} / 00:${duration}`;
   scrub.parentElement.style.setProperty('--position', `${position / duration * 100}%`);
   viewer.style.setProperty('--frame-zoom', 1 + position / duration * 0.14);
-  viewer.style.setProperty('--pulse', 0.75 + (Math.sin(position * 8) + 1) * 0.3);
   if (viewer.dataset.mode !== 'cartoon') return;
   const shot = shots.findLast((item) => item.start <= position);
   if (shot !== activeShot) {
@@ -119,23 +118,36 @@ glow.addEventListener('input', () => {
   byId('glow-value').value = `${glow.value}%`;
 });
 compare.addEventListener('click', () => showOriginal(compare.getAttribute('aria-pressed') !== 'true'));
-effects.forEach((button) => button.addEventListener('click', () => {
-  byId('light').dataset.effect = button.dataset.effect;
-  effects.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+function showChakras() {
+  chakraControls.forEach((option) => {
+    viewer.querySelector(`[data-chakra="${option.value}"]`).hidden = !option.checked;
+  });
+  byId('chakra-all').textContent = chakraControls.every((option) => option.checked) ? 'Снять все' : 'Все семь';
+}
+chakraControls.forEach((option) => option.addEventListener('change', () => {
   showOriginal(false);
+  showChakras();
 }));
+byId('chakra-all').addEventListener('click', () => {
+  const enable = chakraControls.some((option) => !option.checked);
+  chakraControls.forEach((option) => { option.checked = enable; });
+  showOriginal(false);
+  showChakras();
+});
+showChakras();
 shotButtons.forEach((button) => button.addEventListener('click', () => {
   pause();
   seek(Number(button.dataset.seek));
 }));
 modeButtons.forEach((button) => button.addEventListener('click', () => setMode(button.dataset.mode, true)));
 
-const links = { '#effects': 'glow', '#cartoon': 'cartoon' };
+const links = { '#glow-settings': 'glow', '#cartoon': 'cartoon' };
 function applyLink() {
   const mode = links[location.hash];
+  if (mode === 'glow') byId('extra-effects').open = true;
   if (mode) requestAnimationFrame(() => setMode(mode, true));
 }
-document.querySelectorAll('a[href="#effects"],a[href="#cartoon"]').forEach((link) => {
+document.querySelectorAll('a[href="#glow-settings"],a[href="#cartoon"]').forEach((link) => {
   link.addEventListener('click', (event) => {
     if (location.hash === link.hash) {
       event.preventDefault();
@@ -170,14 +182,42 @@ byId('script-form').addEventListener('submit', (event) => {
   feedback.hidden = false;
   feedback.focus();
 });
-if (!location.hash) setMode('glow', false);
-else {
-  paint();
-  applyLink();
-}
+paint();
+applyLink();
 
 const gates = [...document.querySelectorAll('.gate-list input')];
 document.querySelector('.gate-list').addEventListener('change', () => {
   const reviewed = gates.filter((gate) => gate.checked).length;
   byId('gate-status').value = `Отмечено ${reviewed} из ${gates.length}`;
 });
+
+const styleDemos = {
+  glass: ['Glass', 'ПОДГОТОВКА', 'Найти маршрут', 'Полупрозрачный заголовок поверх записи. В студии можно менять его палитру, прозрачность и положение.'],
+  greenscreen: ['Greenscreen', 'ПОКАЗ ЭКРАНА', 'Разбор маршрута', 'Спикер появляется поверх скриншота. Для удаления фона в ролике нужна запись на зелёном фоне.'],
+  card: ['Split Card', 'ШАГ 1 ИЗ 3', 'Выбрать точку старта', 'Скриншот с номером шага и меткой клика сверху, спикер снизу. Время каждой карточки можно менять.'],
+  journal: ['Split Journal', 'ЗАМЕТКА НА ПОЛЯХ', 'Проверить ориентир', 'Журнальная карточка с бумажным фоном и пометкой поверх скриншота.'],
+  motivate: ['Motivate', 'ВЫШЕ ОБЛАКОВ', 'С чего начать', 'Вертикальный монолог с центральным кадром, крупным заголовком и субтитрами.'],
+  ugc: ['UGC', 'ПОЛЕВЫЕ ЗАМЕТКИ', 'Идея для выпуска', 'Окно со спикером и карточка мудборда. Можно настроить палитру оформления.'],
+  animate: ['Animate', 'ПЕРЕБИВКА', 'Открыть карту', 'Карточка с изображением въезжает в кадр. В студии можно менять скорость и палитру.'],
+};
+const styleShot = byId('style-shot');
+const replay = byId('style-replay');
+function animateCard() {
+  styleShot.classList.remove('moving-card');
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    if (styleShot.dataset.style === 'animate') styleShot.classList.add('moving-card');
+  }));
+}
+document.querySelectorAll('.style-option').forEach((button, _, buttons) => button.addEventListener('click', () => {
+  const style = button.dataset.style;
+  const [name, kicker, title, description] = styleDemos[style];
+  styleShot.dataset.style = style;
+  byId('style-label').textContent = `${name} · пример оформления`;
+  byId('style-kicker').textContent = kicker;
+  byId('style-title').textContent = title;
+  byId('style-description').textContent = description;
+  replay.hidden = style !== 'animate';
+  buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+  if (style === 'animate') animateCard();
+}));
+replay.addEventListener('click', animateCard);

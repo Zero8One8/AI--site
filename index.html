@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="FrameMethod — редакционная методика, AI-генерация и аватары, монтаж, согласование и публикация видео.">
-<title>FrameMethod — от идеи до публикации</title>
+<meta name="description" content="FrameMetodStudio — редакционная методика, AI-генерация и аватары, монтаж, согласование и публикация видео.">
+<title>FrameMetodStudio — от идеи до публикации</title>
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=3">
-<script src="studio.js?v=3" defer></script>
+<link rel="stylesheet" href="styles.css?v=4">
+<script src="studio.js?v=4" defer></script>
 </head>
 <body>
 <header class="site-header">
   <div class="shell nav">
-    <a href="./" class="brand"><img src="assets/mark.svg" width="35" height="35" alt=""><span>Frame<strong>Method</strong></span></a>
-    <nav aria-label="Разделы сайта"><a href="#method">Методика</a><a href="#platform">Возможности</a><a href="#publishing">Публикация</a></nav>
-    <a class="button nav-button" href="#modes">К демо <span aria-hidden="true">↗</span></a>
+    <a href="./" class="brand"><img src="assets/mark.svg" width="35" height="35" alt=""><span>FrameMetod<strong>Studio</strong></span></a>
+    <nav aria-label="Разделы сайта"><a href="#method">Методика</a><a href="#platform">Возможности</a><a href="#effects">Стили монтажа</a><a href="#publishing">Публикация</a></nav>
+    <a class="button nav-button" href="#effects">К демо <span aria-hidden="true">↗</span></a>
   </div>
 </header>
 <main>
@@ -30,8 +30,14 @@
       <div class="viewer" id="viewer" data-mode="edit">
         <img src="assets/alpine.webp" width="1440" height="810" fetchpriority="high" id="still" alt="Путешественник в красной куртке смотрит на горы">
         <img class="mode-image effects-image" id="effect-photo" src="assets/energy.webp" width="1280" height="720" alt="Танцовщица в полутёмной студии" hidden>
-        <div class="light" id="light" data-effect="centers" aria-hidden="true">
-          <span class="halo"></span><span class="orb crown"></span><span class="orb chest"></span><span class="orb belly"></span><span class="orb left-hand"></span><span class="orb right-hand"></span><span class="ring"></span>
+        <div class="light" id="light" aria-hidden="true">
+          <span class="chakra-light" data-chakra="crown" style="--y:8%;--tone:#be9ce6"></span>
+          <span class="chakra-light" data-chakra="brow" style="--y:15%;--tone:#828fe4"></span>
+          <span class="chakra-light" data-chakra="throat" style="--y:30%;--tone:#6fccdf"></span>
+          <span class="chakra-light" data-chakra="heart" style="--y:43%;--tone:#85d4a6"></span>
+          <span class="chakra-light" data-chakra="solar" style="--y:55%;--tone:#f0cc81"></span>
+          <span class="chakra-light" data-chakra="sacral" style="--y:68%;--tone:#ef9b70"></span>
+          <span class="chakra-light" data-chakra="root" style="--y:78%;--tone:#eb7777"></span>
         </div>
         <img class="mode-image cartoon-image" id="cartoon-image" src="assets/lantern.webp" width="1280" height="720" alt="Героиня в жёлтой куртке с фонарём в заснеженном ущелье" hidden>
         <img class="mode-image cartoon-image" id="cartoon-bridge" src="assets/lantern-bridge.webp" width="1280" height="720" alt="Лина в профиль поднимает фонарь и смотрит на каменный мост" hidden>
@@ -42,13 +48,18 @@
 
       </div>
       <section class="mode-tools" id="effect-tools" aria-label="Настройки визуальных эффектов" hidden>
-        <div class="tool-buttons" role="group" aria-label="Вид свечения">
-          <button class="chip" type="button" data-effect="centers" aria-pressed="true">Центры</button>
-          <button class="chip" type="button" data-effect="hands" aria-pressed="false">Ладони</button>
-          <button class="chip" type="button" data-effect="pulse" aria-pressed="false">Импульс</button>
+        <div class="tool-buttons chakra-controls" role="group" aria-label="Семь точек свечения">
+          <label class="chip"><input type="checkbox" value="crown"> Макушка</label>
+          <label class="chip"><input type="checkbox" value="brow"> Межбровье</label>
+          <label class="chip"><input type="checkbox" value="throat"> Горло</label>
+          <label class="chip"><input type="checkbox" value="heart" checked> Грудь</label>
+          <label class="chip"><input type="checkbox" value="solar"> Солнечное сплетение</label>
+          <label class="chip"><input type="checkbox" value="sacral"> Низ живота</label>
+          <label class="chip"><input type="checkbox" value="root"> Основание таза</label>
+          <button class="chip" type="button" id="chakra-all">Все семь</button>
           <button class="chip compare" id="compare" type="button" aria-pressed="false">Без эффекта</button>
         </div>
-        <label class="intensity">Сила свечения <input id="glow" type="range" min="0" max="100" value="78"><output id="glow-value" for="glow">78%</output></label>
+        <label class="intensity">Сила свечения <input id="glow" type="range" min="0" max="100" value="42"><output id="glow-value" for="glow">42%</output></label>
       </section>
       <section class="mode-tools" id="cartoon-tools" aria-label="Камера мультфильма" hidden>
         <div class="tool-buttons" role="group" aria-label="Планы камеры">
@@ -75,18 +86,49 @@
       </div>
     </div>
   </section>
+  <section class="shell style-catalog" id="effects" aria-labelledby="effect-title">
+    <div class="section-heading"><div><p class="eyebrow"><span></span> МОНТАЖ СВОИХ ЗАПИСЕЙ</p><h2 id="effect-title">Семь стилей монтажа</h2></div><p>Выберите стиль, чтобы увидеть, как он оформляет запись, скриншот или перебивку.</p></div>
+    <div class="style-layout">
+      <div class="style-buttons" role="group" aria-label="Стили монтажа">
+        <button type="button" class="style-option" data-style="glass" aria-pressed="true"><strong>Glass</strong><span>Стеклянные плашки поверх записи</span></button>
+        <button type="button" class="style-option" data-style="greenscreen" aria-pressed="false"><strong>Greenscreen</strong><span>Спикер поверх скриншота</span></button>
+        <button type="button" class="style-option" data-style="card" aria-pressed="false"><strong>Split Card</strong><span>Карточки шагов и метки кликов</span></button>
+        <button type="button" class="style-option" data-style="journal" aria-pressed="false"><strong>Split Journal</strong><span>Бумажные карточки и пометки</span></button>
+        <button type="button" class="style-option" data-style="motivate" aria-pressed="false"><strong>Motivate</strong><span>Вертикальный монолог с субтитрами</span></button>
+        <button type="button" class="style-option" data-style="ugc" aria-pressed="false"><strong>UGC</strong><span>Разговорная подача и мудборд</span></button>
+        <button type="button" class="style-option" data-style="animate" aria-pressed="false"><strong>Animate</strong><span>Движущиеся карточки и перебивки</span></button>
+      </div>
+      <div class="style-well">
+        <div class="style-shot" id="style-shot" data-style="glass" aria-hidden="true">
+          <img class="style-speaker" src="assets/ai-presenter.webp" width="768" height="432" loading="lazy" alt="">
+          <div class="style-card">
+            <img src="assets/alpine.webp" width="1440" height="810" loading="lazy" alt="">
+            <div><small id="style-kicker">ПОДГОТОВКА</small><strong id="style-title">Найти маршрут</strong></div>
+            <i class="style-click"></i>
+          </div>
+          <p class="style-subtitle">Начнём с маршрута.</p>
+        </div>
+        <div class="style-caption"><strong id="style-label">Glass · пример оформления</strong><p id="style-description" aria-live="polite">Полупрозрачный заголовок поверх записи. В студии можно менять его палитру, прозрачность и положение.</p><button id="style-replay" class="chip" type="button" hidden>Повторить анимацию</button></div>
+      </div>
+    </div>
+  </section>
   <section class="shell feature-section" id="modes" aria-labelledby="modes-title">
     <div class="section-heading"><h2 id="modes-title">Интерактивное демо</h2><p id="mode-tip" aria-live="polite">Выбери режим, чтобы изменить кадр и дорожки в демо.</p></div>
     <div class="features" role="group" aria-label="Режимы студии">
       <button class="feature" type="button" data-mode="edit" aria-pressed="true"><span class="feature-icon" aria-hidden="true">▥</span><span><strong>Монтаж своих кадров</strong><small>Пресеты, кадрирование и субтитры</small></span><span class="arrow" aria-hidden="true">↗</span></button>
-      <button class="feature" id="effects" type="button" data-mode="glow" aria-pressed="false"><span class="feature-icon" aria-hidden="true">✧</span><span><strong>Эффекты света</strong><small>Свечение тела и отдельных точек</small></span><span class="arrow" aria-hidden="true">↗</span></button>
       <button class="feature" id="cartoon" type="button" data-mode="cartoon" aria-pressed="false"><span class="feature-icon" aria-hidden="true">◈</span><span><strong>Мультфильмы</strong><small>Сцены, музыка и озвучка на русском и английском</small></span><span class="arrow" aria-hidden="true">↗</span></button>
     </div>
+  </section>
+  <section class="shell extra-effects">
+    <details id="extra-effects"><summary>Дополнительные настройки эффектов</summary>
+      <p>Свечение можно использовать отдельным слоем в монтаже.</p>
+      <button class="feature" id="glow-settings" type="button" data-mode="glow" aria-pressed="false"><span><strong>Свечение · семь точек</strong><small>Выберите любое сочетание точек</small></span><span class="arrow" aria-hidden="true">↗</span></button>
+    </details>
   </section>
   <section class="shell method" id="method" aria-labelledby="method-title">
     <div class="method-lead">
       <div><p class="eyebrow"><span></span> ОСНОВА FRAMEMETHOD</p><h2 id="method-title">Что зритель получит<br>за своё время?</h2></div>
-      <p>У FrameMethod работа начинается с ответа на этот вопрос. Редакционная карта связывает обещание в заголовке с первыми секундами, доказательствами и финальным кадром. Методика MrBeast адаптирована в студии для работы над своим выпуском.</p>
+      <p>У FrameMetodStudio работа начинается с ответа на этот вопрос. Редакционная карта связывает обещание в заголовке с первыми секундами, доказательствами и финальным кадром. Методика MrBeast адаптирована в студии для работы над своим выпуском.</p>
     </div>
     <div class="method-principles">
       <article><h3>Сначала упаковка</h3><p>Сформулируй обещание в одном предложении. Проверь 3–5 заголовков и 2–3 идеи обложки. Выбери вариант, который сможешь подтвердить в видео.</p></article>
@@ -155,7 +197,7 @@
       </article>
       <article class="capability capability-visual">
         <img src="assets/lantern.webp" width="1280" height="720" loading="lazy" alt="Лина с фонарём в сцене мультфильма">
-        <div><h3>Монтаж, эффекты и мультфильмы</h3><p>Монтируй свои записи или смешивай их с AI-кадрами. Добавляй субтитры, музыку, световые эффекты и озвучку на русском или английском. Меняй планы камеры в мультфильме.</p><a href="#modes">Посмотреть интерактивные примеры ↗</a></div>
+        <div><h3>Монтаж, эффекты и мультфильмы</h3><p>Монтируй свои записи или смешивай их с AI-кадрами. Добавляй субтитры, монтажные перебивки, музыку и озвучку на русском или английском. Меняй планы камеры в мультфильме.</p><a href="#effects">Посмотреть стили монтажа ↗</a></div>
       </article>
       <article class="capability">
         <h3>AI-редакторы и поиск идей</h3><p>Собери источники, варианты темы, заголовки и хуки. Сохрани голос автора. Принимай черновики в редакционную карту после проверки. С подключённым Telegram-ботом можно начать с голосовой заметки.</p><a href="#method">Открыть редакционную карту ↗</a>
@@ -182,6 +224,6 @@
     </ol>
   </section>
 </main>
-<footer class="shell footer"><span>FrameMethod</span><span>Визуальное демо</span><a href="https://github.com/Zero8One8/AI">Проект на GitHub ↗</a></footer>
+<footer class="shell footer"><span>FrameMetodStudio</span><span>Визуальное демо</span><a href="https://github.com/Zero8One8/AI">Проект на GitHub ↗</a></footer>
 </body>
 </html>
