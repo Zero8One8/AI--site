@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="AI Content Studio — монтаж своих кадров, эффекты света и мультфильмы.">
+<title>AI Content Studio — Монтаж в твоём стиле</title>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script src="studio.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="shell nav">
+    <a href="./" class="brand"><img src="assets/mark.svg" width="35" height="35" alt=""><span>AI Content <strong>Studio</strong></span></a>
+    <nav aria-label="Разделы сайта"><a href="#modes">Возможности</a><a href="#workflow">Как это работает</a></nav>
+    <a class="button nav-button" href="#preview">К демо <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main>
+  <section class="hero shell" id="preview">
+    <div class="intro">
+      <p class="eyebrow"><span></span> ВИДЕОСТУДИЯ</p>
+      <h1>Монтаж<br>в твоём <em>стиле.</em></h1>
+      <p class="lede">Собирай ролики из своих кадров, настраивай эффекты света и создавай мультфильмы с озвучкой в одной студии.</p>
+      <div class="actions"><a class="button primary" href="#modes">Попробовать интерфейс <span aria-hidden="true">↗</span></a><small>Визуальное демо без входа</small></div>
+    </div>
+    <div class="editor" aria-label="Визуальный макет студии">
+      <div class="editor-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span id="project">Проект / Выше облаков</span><span id="format">16:9</span></div>
+      <div class="viewer" id="viewer" data-mode="edit">
+        <img src="assets/alpine.webp" width="1440" height="810" fetchpriority="high" id="still" alt="Путешественник в красной куртке смотрит на горы">
+        <div class="light" aria-hidden="true"></div>
+        <div class="cartoon" aria-hidden="true"><i></i><b></b><strong>История<br>ветра</strong></div>
+        <span class="frame-label" id="layer">ПРЕДПРОСМОТР</span>
+        <div class="focus-corners" aria-hidden="true"></div>
+        <label class="intensity" id="intensity" hidden>Сила свечения <input id="glow" type="range" min="0" max="100" value="68"><output id="glow-value" for="glow">68%</output></label>
+      </div>
+      <div class="transport">
+        <button type="button" id="play" class="play" aria-label="Запустить демонстрацию"><span aria-hidden="true">▶</span></button>
+        <button type="button" id="reset" class="reset" aria-label="Вернуться к началу">↶</button>
+        <output id="clock">00:04 / 00:16</output>
+        <span class="quality" id="quality">1080p</span>
+      </div>
+      <div class="timeline">
+        <div class="track-names" aria-hidden="true"><span></span><span>Видео</span><span id="track-label">Звук</span></div>
+        <div class="tracks">
+          <div class="ticks" aria-hidden="true"><span>00:00</span><span>00:04</span><span>00:08</span><span>00:12</span><span>00:16</span></div>
+          <div class="track video-track" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="track audio-track" aria-hidden="true"><span></span></div>
+          <div class="playhead" aria-hidden="true"></div>
+          <input id="scrub" type="range" min="0" max="16" step="0.1" value="4" aria-label="Позиция на таймлайне">
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="shell feature-section" id="modes" aria-labelledby="modes-title">
+    <div class="section-heading"><h2 id="modes-title">Три способа начать</h2><p id="mode-tip" aria-live="polite">Выбери режим, чтобы изменить кадр и дорожки в демо.</p></div>
+    <div class="features" role="group" aria-label="Режимы студии">
+      <button class="feature" type="button" data-mode="edit" aria-pressed="true"><span class="feature-icon" aria-hidden="true">▥</span><span><strong>Монтаж своих кадров</strong><small>Пресеты, кадрирование и субтитры</small></span><span class="arrow" aria-hidden="true">↗</span></button>
+      <button class="feature" type="button" data-mode="glow" aria-pressed="false"><span class="feature-icon" aria-hidden="true">✧</span><span><strong>Эффекты света</strong><small>Свечение тела и отдельных точек</small></span><span class="arrow" aria-hidden="true">↗</span></button>
+      <button class="feature" type="button" data-mode="cartoon" aria-pressed="false"><span class="feature-icon" aria-hidden="true">◈</span><span><strong>Мультфильмы</strong><small>Сцены, музыка и озвучка на русском и английском</small></span><span class="arrow" aria-hidden="true">↗</span></button>
+    </div>
+  </section>
+  <section class="shell workflow" id="workflow" aria-labelledby="workflow-title">
+    <h2 id="workflow-title">От идеи до ролика</h2>
+    <ol><li><strong>Выбери исходник</strong><p>Загрузи свою запись или начни со сценария мультфильма.</p></li><li><strong>Настрой под себя</strong><p>Попробуй пресет, поменяй кадр, свечение, голос или музыку.</p></li><li><strong>Забери готовое видео</strong><p>Посмотри результат в «Моих рендерах» и скачай MP4.</p></li></ol>
+  </section>
+</main>
+<footer class="shell footer"><span>AI Content Studio</span><span>Визуальное демо</span><a href="https://github.com/Zero8One8/AI">Проект на GitHub ↗</a></footer>
+</body>
+</html>
