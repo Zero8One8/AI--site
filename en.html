@@ -1,0 +1,447 @@
+html
+<html lang="en">
+<head>
+<link rel="alternate" hreflang="en" href="https://zero8one8.github.io/AI--site/en.html"><link rel="alternate" hreflang="ru" href="https://zero8one8.github.io/AI--site/">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="FrameMetodStudio combines an editorial method with AI generation, avatars, video editing, review and publishing." name="description"/>
+<title>FrameMetodStudio · From idea to release</title>
+<link href="assets/mark.svg" rel="icon" type="image/svg+xml"/>
+<link href="styles.css?v=10" rel="stylesheet"/>
+<script defer="" src="en-studio.js?v=1"></script>
+<script defer="" src="en-panels.js?v=1"></script>
+<script defer="" src="en-splice.js?v=1"></script>
+<script src="locale-link.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+<div class="shell nav">
+<a class="brand" href="en.html"><img alt="" height="35" src="assets/mark.svg" width="35"/><span>FrameMetod<strong>Studio</strong></span></a>
+<a aria-label="Русский" class="locale" href="index.html" hreflang="ru" lang="ru">RU</a>
+<nav aria-label="Sections of the site"><a href="#method">Method</a><a href="#platform">Features</a><a href="#effects">Editing styles</a><a href="#hero-panels">On-screen cards</a><a href="#publishing">Publishing</a><a href="#costs">Pricing &amp; API keys</a></nav>
+<a class="button nav-button" href="#editor">Try it <span aria-hidden="true">↗</span></a>
+</div>
+</header>
+<main>
+<section class="hero shell" id="preview">
+<div class="intro">
+<p class="eyebrow"><span></span> VIDEO PRODUCTION STUDIO</p>
+<h1>From idea<br/>to <em>release.</em></h1>
+<p class="lede">Test your idea with the editorial method. Upload footage or generate scenes and AI presenters. Edit, review and publish your video to social channels.</p>
+<div class="actions"><a class="button primary" href="#method">Explore the method <span aria-hidden="true">↓</span></a><a class="method-link" href="#editor">Try the editor ↓</a><a class="method-link" href="#platform">Explore features ↓</a><a class="method-link" href="#costs">Costs and API keys ↓</a><a class="method-link" href="#hero-panels">Try on-screen cards ↓</a></div>
+</div>
+<div aria-label="Visual layout of the studio" class="editor">
+<div class="editor-bar"><span aria-hidden="true" class="window-dots"><i></i><i></i><i></i></span><span id="project">Project / Above the clouds</span><span id="format">16:9</span></div>
+<div class="viewer" data-mode="edit" id="viewer">
+<img alt="Traveler in red jacket looks up at mountains" fetchpriority="high" height="810" id="still" src="assets/alpine.webp" width="1440"/>
+<img alt="A dancer in a dark studio" class="mode-image effects-image" height="720" hidden="" id="effect-photo" src="assets/energy.webp" width="1280"/>
+<div aria-hidden="true" class="light" id="light">
+<span class="chakra-light" data-chakra="crown" style="--y:8%;--tone:#be9ce6"></span>
+<span class="chakra-light" data-chakra="brow" style="--y:15%;--tone:#828fe4"></span>
+<span class="chakra-light" data-chakra="throat" style="--y:30%;--tone:#6fccdf"></span>
+<span class="chakra-light" data-chakra="heart" style="--y:43%;--tone:#85d4a6"></span>
+<span class="chakra-light" data-chakra="solar" style="--y:55%;--tone:#f0cc81"></span>
+<span class="chakra-light" data-chakra="sacral" style="--y:68%;--tone:#ef9b70"></span>
+<span class="chakra-light" data-chakra="root" style="--y:78%;--tone:#eb7777"></span>
+</div>
+<img alt="The heroine in a yellow jacket with a lantern in a snowy gorge" class="mode-image cartoon-image" height="720" hidden="" id="cartoon-image" src="assets/lantern.webp" width="1280"/>
+<img alt="Lina in profile raises a lantern and looks at the stone bridge" class="mode-image cartoon-image" height="720" hidden="" id="cartoon-bridge" src="assets/lantern-bridge.webp" width="1280"/>
+<span aria-hidden="true" class="lantern-light"></span>
+<span class="scene-caption" hidden="" id="scene-caption">Lina notices that the lantern points the way.</span>
+<span class="frame-label" id="layer">PREVIEW</span>
+<div aria-hidden="true" class="focus-corners"></div>
+</div>
+<section aria-label="Visual effects settings" class="mode-tools" hidden="" id="effect-tools">
+<div aria-label="Seven points of glow" class="tool-buttons chakra-controls" role="group">
+<label class="chip"><input type="checkbox" value="crown"/> Crown</label>
+<label class="chip"><input type="checkbox" value="brow"/> Brow</label>
+<label class="chip"><input type="checkbox" value="throat"/> Throat</label>
+<label class="chip"><input checked="" type="checkbox" value="heart"/> Chest</label>
+<label class="chip"><input type="checkbox" value="solar"/> Solar plexus</label>
+<label class="chip"><input type="checkbox" value="sacral"/> Lower abdomen</label>
+<label class="chip"><input type="checkbox" value="root"/> Root</label>
+<button class="chip" id="chakra-all" type="button">All seven</button>
+<button aria-pressed="false" class="chip compare" id="compare" type="button">Hide effect</button>
+</div>
+<label class="intensity">Glow intensity <input id="glow" max="100" min="0" type="range" value="42"/><output for="glow" id="glow-value">42%</output></label>
+</section>
+<section aria-label="Cartoon camera" class="mode-tools" hidden="" id="cartoon-tools">
+<div aria-label="Camera plans" class="tool-buttons" role="group">
+<button aria-pressed="true" class="chip" data-seek="0" type="button">Medium shot</button>
+<button aria-pressed="false" class="chip" data-seek="6" type="button">Side view</button>
+<button aria-pressed="false" class="chip" data-seek="11" type="button">Close-up</button>
+</div>
+</section>
+<div class="transport">
+<button aria-label="Launch a demonstration" class="play" id="play" type="button"><span aria-hidden="true">▶</span></button>
+<button aria-label="Back to the beginning" class="reset" id="reset" type="button">↶</button>
+<output id="clock">00:04 / 00:16</output>
+<span class="quality" id="quality">1080p</span>
+</div>
+<div class="timeline">
+<div aria-hidden="true" class="track-names"><span></span><span>Video</span><span id="track-label">Audio</span></div>
+<div class="tracks">
+<div aria-hidden="true" class="ticks"><span>00:00</span><span>00:04</span><span>00:08</span><span>00:12</span><span>00:16</span></div>
+<div aria-hidden="true" class="track video-track"><span></span><span></span><span></span></div>
+<div aria-hidden="true" class="track audio-track"><span></span></div>
+<div aria-hidden="true" class="playhead"></div>
+<input aria-label="Timeline position" id="scrub" max="16" min="0" step="0.1" type="range" value="4"/>
+</div>
+</div>
+</div>
+</section>
+<section class="shell splice" id="editor">
+<div class="section-heading"><div><p class="eyebrow"><span></span> EDITING WORKSPACE</p><h2>Find your rhythm</h2></div><p>Pick a transition and drag the playhead to see how two photos blend. In the studio, use the same controls to join your clips.</p></div>
+<div class="splice-board">
+<div>
+<div class="splice-screen"><img alt="Mountain range" src="assets/alpine.webp"/><img alt="Train in the mountains" src="assets/generated-scene.webp"/></div>
+<div class="splice-row"><button id="splice-play" type="button">▶ Play transition</button><output id="splice-time"></output></div>
+<div class="splice-reel"><span>01 · Summit</span><span>02 · Journey</span></div>
+<input aria-label="Status of the demo" id="splice-clock" max="5" min="0" step=".01" type="range" value="2.5"/>
+</div>
+<div class="splice-side">
+<h3>Transition</h3>
+<div id="splice-options"></div>
+<label>Overlap <output id="splice-value"></output><input id="splice-length" max="2" min=".1" step=".1" type="range" value="1"/></label>
+<p id="splice-note"></p>
+<a href="#hero-panels">Place cards on a frame ↗</a>
+</div>
+</div>
+<div class="splice-list">
+<article><h3>Cut and join clips</h3><p>Combine up to 12 clips in a three-minute Motivate edit. Split clips, remove pauses, change the order and save a draft for later.</p></article>
+<article><h3>Voice over music</h3><p>Mix the original audio, music and narration. Check waveforms and cue points. Fade music or lower it automatically under narration. Preview the mix before export.</p></article>
+<article><h3>Follow a hand</h3><p>Drag cards and glow effects on the frame. Motivate samples six frames to follow a fingertip or a pinch gesture. Check the resulting path, especially for fast moves.</p></article>
+<article><h3>Seven styles in full screen</h3><p>Switch styles in one workspace. Motivate has a timeline for cards, glow and captions. The six tutorial styles have draggable screenshot steps. Each mode keeps its own draft.</p></article>
+<article><h3>Make an animated short</h3><p>Build scenes with characters or illustrations. Choose camera moves, music and voices. Russian and English narration runs locally.</p></article>
+<article><h3>Which Reels took off?</h3><p>Import CSV or JSON data for your account and competitors. Compare views with each account’s median and send strong examples to the script editor. Fresh data collection requires an Apify token.</p></article>
+</div>
+</section>
+<section aria-labelledby="effect-title" class="shell style-catalog" id="effects">
+<div class="section-heading"><div><p class="eyebrow"><span></span> EDIT YOUR FOOTAGE</p><h2 id="effect-title">Seven editing styles</h2></div><p>Choose a style, customize the design and compare with the original frame.</p></div>
+<div class="style-layout">
+<div aria-label="Editing styles" class="style-buttons" role="group">
+<button aria-pressed="true" class="style-option" data-style="glass" type="button"><strong>Glass</strong><span>Glass panels over footage</span></button>
+<button aria-pressed="false" class="style-option" data-style="greenscreen" type="button"><strong>Greenscreen</strong><span>Presenter over a screenshot</span></button>
+<button aria-pressed="false" class="style-option" data-style="card" type="button"><strong>Split Card</strong><span>Step cards and click markers</span></button>
+<button aria-pressed="false" class="style-option" data-style="journal" type="button"><strong>Split Journal</strong><span>Paper cards and notes</span></button>
+<button aria-pressed="false" class="style-option" data-style="motivate" type="button"><strong>Motivate</strong><span>Vertical monologue with captions</span></button>
+<button aria-pressed="false" class="style-option" data-style="ugc" type="button"><strong>UGC</strong><span>Casual delivery and a mood board</span></button>
+<button aria-pressed="false" class="style-option" data-style="animate" type="button"><strong>Animate</strong><span>Animated cards and cutaways</span></button>
+</div>
+<div class="style-workbench">
+<div class="style-stage">
+<div class="style-stage-bar">
+<span id="style-format">9:16 frame</span>
+<button aria-pressed="false" class="chip" id="style-original" type="button">Show original</button>
+</div>
+<div aria-hidden="true" class="style-shot" data-style="glass" id="style-shot">
+<img alt="" class="style-speaker" height="432" src="assets/ai-presenter.webp" width="768"/>
+<img alt="" class="style-cutout" loading="lazy" src="assets/presenter-cutout.webp"/>
+<div class="style-card">
+<div class="style-card-label"><small id="style-kicker">HIKING IN THE MOUNTAINS</small><strong id="style-title">Choose a starting point</strong></div>
+<div class="style-visual">
+<img alt="" height="810" id="style-example-image" src="assets/alpine.webp" width="1440"/>
+<i class="style-click"></i>
+</div>
+<div aria-hidden="true" class="style-progress"><span></span><span></span><span></span></div>
+</div>
+<p class="style-subtitle">Start with the route</p>
+</div>
+<div class="style-motion" hidden="" id="style-motion">
+<button class="chip" id="style-replay" type="button">Replay entrance</button>
+<label>Position <input id="style-time" max="2" min="0" step="0.01" type="range" value="1"/></label>
+</div>
+</div>
+<div class="style-inspector">
+<h3 id="style-label">Glass</h3>
+<p aria-live="polite" id="style-description">A translucent panel over your footage.</p>
+<label class="style-field">Headline <input id="style-headline" maxlength="45" type="text" value="Choose a starting point"/></label>
+<div class="style-parameters" id="style-parameters"></div>
+<div class="style-inspector-footer">
+<button class="chip" id="style-reset" type="button">Reset settings</button>
+<small>The demo frame, settings are applied to it immediately.</small>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section aria-labelledby="hero-panels-title" class="shell hero-panels" id="hero-panels">
+<div class="section-heading"><div><p class="eyebrow"><span></span> VIDEO OVERLAYS</p><h2 id="hero-panels-title">Cards around the speaker</h2></div><p>Start with five cards on each side. Select a card in the frame to change its appearance and movement.</p></div>
+<div class="panel-editor">
+<div class="panel-stage">
+<div aria-label="Sample frame with cards" class="panel-frame" id="panel-frame">
+<img alt="Studio host" height="774" loading="lazy" src="assets/presenter-cutout.webp" width="620"/>
+<div id="panel-visuals"></div>
+<div aria-hidden="true" id="panel-markers"></div>
+</div>
+<div class="panel-transport">
+<button aria-label="Watch from the beginning" class="chip" id="panel-restart" type="button">↺</button>
+<button class="chip" id="panel-play" type="button">Play</button>
+<label class="panel-scrubber">Time <input id="panel-time" max="8" min="0" step=".05" type="range" value="3"/></label>
+<output for="panel-time" id="panel-clock">3.00 / 8 s</output>
+</div>
+<p class="panel-demo-note">Demo photo · Press   to see the cards appear. In the studio, you can mark the contrasting hand detail in your video, and the card will follow it.</p>
+</div>
+<div class="panel-inspector">
+<div class="panel-count">Cards in frame <output id="panel-count"></output></div>
+<div class="panel-choose">
+<label>Selected<select id="panel-selection"></select></label>
+<button class="chip" id="panel-add" type="button">Add</button><button class="chip" id="panel-remove" type="button">Delete</button>
+</div>
+<div class="panel-fields">
+<label class="panel-wide">Title <input id="panel-title" maxlength="48" type="text"/></label>
+<label class="panel-wide">Details <textarea id="panel-body" maxlength="120" rows="2"></textarea></label>
+<label>Style <select id="panel-kind"><option value="badge">Pill</option><option value="tile">Flat</option><option value="line">Accent</option><option value="glass">Glass</option><option value="metric">Metric</option></select></label>
+<label>Icon <select id="panel-icon"></select></label>
+<label>Color <input id="panel-color" type="color"/></label>
+<label>Opacity <input id="panel-alpha" max="100" min="0" type="range"/><output id="panel-alpha-value"></output></label>
+<label>Show at <input id="panel-start" max="7.9" min="0" step=".1" type="number"/></label>
+<label>Hide at <input id="panel-end" max="8" min=".1" step=".1" type="number"/></label>
+</div>
+<details class="panel-path" id="panel-path">
+<summary>Path</summary>
+<div class="panel-fields">
+<label class="panel-wide">Point <select id="panel-point"></select></label>
+<label>Time (%) <input id="panel-point-at" max="100" min="0" step="1" type="number"/></label>
+<label>Horizontal (%) <input id="panel-point-x" max="100" min="0" step="1" type="number"/></label>
+<label>Vertical (%) <input id="panel-point-y" max="100" min="0" step="1" type="number"/></label>
+</div>
+<div class="panel-point-actions"><button class="chip" id="panel-point-add" type="button">Add point</button><button class="chip" id="panel-point-remove" type="button">Remove point</button></div>
+<small>With the path editor open, click the frame to place a point. The percentage sets when the card reaches it during its time on screen.</small>
+</details>
+</div>
+</div>
+</section>
+<section aria-labelledby="modes-title" class="shell feature-section" id="modes">
+<div class="section-heading"><h2 id="modes-title">Interactive demo</h2><p aria-live="polite" id="mode-tip">Select a mode to change the frame and tracks in the demo.</p></div>
+<div aria-label="Studio modes" class="features" role="group">
+<button aria-pressed="true" class="feature" data-mode="edit" type="button"><span aria-hidden="true" class="feature-icon">▥</span><span><strong>Edit your footage</strong><small>Presets, framing and captions</small></span><span aria-hidden="true" class="arrow">↗</span></button>
+<button aria-pressed="false" class="feature" data-mode="cartoon" id="cartoon" type="button"><span aria-hidden="true" class="feature-icon">◈</span><span><strong>Animation</strong><small>Scenes, music and voice acting in Russian and English</small></span><span aria-hidden="true" class="arrow">↗</span></button>
+</div>
+</section>
+<section class="shell extra-effects">
+<details id="extra-effects"><summary>Additional effects settings</summary>
+<p>The glow can be used in a separate layer in the editing.</p>
+<button aria-pressed="false" class="feature" data-mode="glow" id="glow-settings" type="button"><span><strong>Glowing · seven points</strong><small>Choose any combination of points</small></span><span aria-hidden="true" class="arrow">↗</span></button>
+</details>
+</section>
+<section aria-labelledby="method-title" class="shell method" id="method">
+<div class="method-lead">
+<div><p class="eyebrow"><span></span> THE FRAME METHOD</p><h2 id="method-title">What does the viewer get<br/>for their time?</h2></div>
+<p>The method connects the promise in your title to the opening shot, the evidence and the payoff.</p>
+</div>
+<div class="method-principles">
+<article><h3>Start with the title and thumbnail</h3><p>Write one clear promise. Try three to five titles and two or three thumbnail concepts. Choose a promise the video can deliver.</p></article>
+<article><h3>Show the evidence</h3><p>Match each claim to something viewers can see, such as a recording, a comparison or a measurement.</p></article>
+<article><h3>Plan for retention</h3><p>Show something useful early. Give viewers two more reasons to stay, then deliver the result promised in your title.</p></article>
+</div>
+<div class="method-grid">
+<div class="method-notes">
+<h3>Pre-shoot editorial review <span>Greenlight</span></h3>
+<p>Mark the questions you can answer. Open-ended questions are the tasks for the project.</p>
+<div aria-label="Eight editorial checks" class="gate-list" role="group">
+<label><input type="checkbox"/><span><strong>Audience</strong> Who cares and why?</span></label>
+<label><input type="checkbox"/><span><strong>Idea</strong> Where's the conflict or the discovery?</span></label>
+<label><input type="checkbox"/><span><strong>Packaging</strong> Why would they open the video?</span></label>
+<label><input type="checkbox"/><span><strong>Promise</strong> What exactly will the viewer get?</span></label>
+<label><input type="checkbox"/><span><strong>Evidence</strong> What do we show in the frame?</span></label>
+<label><input type="checkbox"/><span><strong>Story</strong> Why keep watching?</span></label>
+<label><input type="checkbox"/><span><strong>WOW</strong> Which moment will stick?</span></label>
+<label><input type="checkbox"/><span><strong>Goal</strong> What happens after the video?</span></label>
+</div>
+<output aria-live="polite" class="gate-status" id="gate-status">0 of 8 checked</output>
+</div>
+<form class="method-lab" id="script-form">
+<h3>Try the method on your script</h3><label for="script-text">Your script or draft</label>
+<textarea id="script-text" maxlength="6000" placeholder="Insert text or open an example below" required="" rows="5"></textarea>
+<div class="method-actions">
+<button class="button primary" type="submit">Show suggestions</button>
+<button class="button" id="script-example" type="button">Load example</button>
+</div>
+<div class="script-feedback" hidden="" id="script-feedback" tabindex="-1">
+<h3>Two ways to develop your script</h3>
+<p id="script-opening"></p>
+<ul><li><strong>Lead with the result</strong> If the first lines explain a topic for a long time, start with the result or the strongest frame.</li><li><strong>Build suspense</strong> If you already have a lead, leave it and add a new discovery, twist or proof in the middle, and make sure the finale answers the initial question.</li></ul>
+<p>Then, mark each key scene what the viewer will see and hear, and for real statements, point to the frame or source that confirms them.</p>
+</div>
+<small>The text stays in the tab open. This is a demonstration of editorial cues.</small>
+</form>
+</div>
+<details class="story-example" id="story">
+<summary>Watch how the nine stages turn into frames</summary>
+<p><strong>Example.</strong> The title is "How I Found the Path in the Fog," and the cover is a missing trail and a visible landmark, and the promise is to show what helped me come back.</p>
+<ol>
+<li><strong>Hook</strong> The trail disappears right in the frame.</li>
+<li><strong>Context.</strong> The map shows where the author went.</li>
+<li><strong>First benefit.</strong> Comparison of map and place gives the first reference point.</li>
+<li><strong>Development.</strong> The author checks the spot on the ground.</li>
+<li><strong>New reason to watch.</strong> Fog hides the first landmark.</li>
+<li><strong>Deepening.</strong> The close-up shows what the author is checking on the map.</li>
+<li><strong>Second reason to watch.</strong> There is a fork with two similar exits.</li>
+<li><strong>The end.</strong> The route record shows where the author returned to the trail.</li>
+<li><strong>Next step.</strong> The finale is a short list of what helped in this case.</li>
+</ol>
+</details>
+</section>
+<section aria-labelledby="platform-title" class="shell platform" id="platform">
+<p class="eyebrow"><span></span> STUDIO TOOLS</p>
+<div class="section-heading"><h2 id="platform-title">One project, from idea to release.</h2><p>At each stage, you can see what is already ready and what needs to be checked further.</p></div>
+<div class="capability-grid">
+<article class="capability capability-visual">
+<img alt="Demonstration AI frame with a train in the evening city" height="432" loading="lazy" src="assets/generated-scene.webp" width="768"/>
+<div><h3>Image and video generation</h3><p>Start with a text or script. Create AI frames for scenes, replace individual frames or order AI video clips through a customized video provider. Selected scenes can be collected in MP4.</p></div>
+</article>
+<article class="capability capability-visual">
+<img alt="Illustration of an AI host in the studio" height="432" loading="lazy" src="assets/ai-presenter.webp" width="768"/>
+<div><h3>AI avatars and presenters</h3><p>Take a line from the storyboard, select the host and voice. With HeyGen connected, you can have 16:9 and 9:16 clips for one scene or group, and you can maintain your own portrait with consent.</p></div>
+</article>
+<article class="capability capability-visual">
+<img alt="Lina with a Lantern in a Cartoon Scene" height="720" loading="lazy" src="assets/lantern.webp" width="1280"/>
+<div><h3>Editing, Effects and Cartoons</h3><p>Edit your footage or mix them with AI frames. Add subtitles, cuts, music and voiceovers in Russian or English. Change the camera plans in the cartoon.</p><a href="#effects">Explore editing styles ↗</a></div>
+</article>
+<article class="capability">
+<h3>AI editors and idea research</h3><p>Gather sources, topical options, headlines and hooks. Save the author's voice. Take drafts to the editorial map after checking. With a Telegram bot connected, you can start with a voice note.</p><a href="#method">Open the editorial map</a>
+</article>
+<article class="capability">
+<h3>Team workflow</h3><p>Store the source, storyboard versions and finished files in the project. Pass the scene to check, track the render and download MP4.</p>
+</article>
+<article class="capability">
+<h3>Publication and analytics</h3><p>Prepare the release, agree on the package, choose the time and the site, and then collect the available metrics and return the conclusions to the next scenario.</p><a href="#publishing">Explore publishing ↗</a>
+</article>
+</div>
+</section>
+<section aria-labelledby="publishing" class="shell workflow" id="workflow">
+<div class="section-heading"><h2 id="publishing">Publish to social media</h2><p>Review the release, choose a channel and schedule the post.</p></div>
+<div class="publication-grid">
+<article class="publication"><h3>YouTube and Shorts</h3><p>Upload and schedule via a connected YouTube channel.</p></article>
+<article class="publication"><h3>Instagram Reels</h3><p>Publish approved vertical videos through a connected Instagram account.</p></article>
+<article class="publication"><h3>Telegram</h3><p>A queue of publications for a channel with a connected bot.</p></article>
+</div>
+<ol class="release-flow">
+<li><strong>Prepare the release</strong><p>Choose the video, thumbnail, title and post copy.</p></li>
+<li><strong>Approve and schedule</strong><p>Autosending requires a connected account and a configured sender, and you can download the package for manual release.</p></li>
+<li><strong>Review performance</strong><p>See the send status and available metrics. YouTube provides views, likes and comments, Instagram - available likes and comments.</p></li>
+</ol>
+</section>
+<section aria-labelledby="costs-title" class="shell access-guide" id="costs">
+<div class="access-heading">
+<div>
+<p class="eyebrow"><span></span> STUDIO ACCESS</p>
+<h2 id="costs-title">What’s free<br/>and how to connect API keys</h2>
+</div>
+<p>Explore the method and edit your own footage. Choose a provider for AI tasks and check who charges for each service.</p>
+</div>
+<div class="access-overview">
+<article>
+<h3>Free preview</h3>
+<p>Explore the editorial method, editing styles and animated scenes here. No login, API key or payment required.</p>
+<a href="#effects">Explore editing styles ↗</a>
+</article>
+<article>
+<h3>Edit without paid AI</h3>
+<p>In a work studio, you can upload your footage, edit the video, add manual subtitles, and download MP4 without model keys. Assembly and local voiceover work when you have customized handlers.</p>
+<a href="#access-montage">Make your first video ↗</a>
+</article>
+<article>
+<h3>AI and external services</h3>
+<p>AI services have their own prices, credits and quotas, and the studio has daily limits, and for some video tasks, a separate reserve of studio credits.</p>
+<a href="#access-video">How is the cost of video counted?</a>
+</article>
+</div>
+<div class="access-how">
+<div class="access-aside">
+<h3>What do you want to do?</h3>
+<nav aria-label="Instructions for connection">
+<a href="#access-montage">Edit your footage</a>
+<a href="#access-apinex">Get an AI draft for free</a>
+<a href="#access-text">Connect paid text AI</a>
+<a href="#access-images">Create images</a>
+<a href="#access-video">Generate AI video</a>
+<a href="#access-avatar">Make a video with an AI host</a>
+<a href="#access-publish">Connect the social network</a>
+</nav>
+<a class="button primary" href="https://dd6b59a2f6e0819181210e1a89e31f42--3000--preview.chatgpt.site/?lang=en">Open the studio ↗</a>
+<p>Keep your key private. Paste it only in your signed-in workspace or server settings. This public demo needs no keys.</p>
+</div>
+<div class="access-instructions">
+<details id="access-montage" open="">
+<summary>Your footage, effects and MP4 export</summary>
+<div class="access-detail">
+<ol>
+<li>Create a project, open <strong>Video → Media library</strong> and upload your footage.</li>
+<li>Open <strong>«Production Engine»</strong> and choose Motivate or a screenshot tutorial style.</li>
+<li>Set the start time and duration, then render. Download the MP4 from <strong>My exports</strong>.</li>
+</ol>
+<p><strong>Costs.</strong> Editing footage requires no paid AI key. Workspace access, processing and storage may carry separate charges.</p>
+<p class="access-links"><a hreflang="ru" href="https://github.com/Zero8One8/AI/blob/codex/own-footage-pilot/docs/ru/montazh-svoih-zapisey.md">Instructions for editing</a></p>
+</div>
+</details>
+<details id="access-apinex">
+<summary>Free AI draft through APInex</summary>
+<div class="access-detail">
+<ol>
+<li>Create a personal API key in your APInex account.</li>
+<li>As an owner or admin, open <strong>Settings → My APInex key</strong> and paste your key.</li>
+<li>Check the key and load available models. Choose a model marked free for your account, then save and enable it.</li>
+</ol>
+<p><strong>Costs.</strong> Free models have daily limits. If the quota runs out, wait for the reset or select another service. Plan allowances depend on your operator’s settings.</p>
+<p class="access-links"><a href="https://apinex.bond/">APInex dashboard</a><a href="#access-text">Other text services ↓</a></p>
+</div>
+</details>
+<details id="access-text">
+<summary>Scripts, Instagram drafts and captions with paid AI</summary>
+<div class="access-detail">
+<p>To use AnyModel, go to Projects → Connect AnyModel. As an owner or admin, paste your key from the <a href="https://anymodel.org/app/dashboard">AnyModel dashboard</a>, load the models and choose a text model. The choice applies to the entire organization.</p><p>You can use <strong>OpenRouter</strong> or <strong>Vercel AI Gateway</strong>. You can connect OpenAI, Anthropic, Google Gemini, DeepSeek, Mistral, Groq, xAI or APInex directly.</p>
+<ol>
+<li>Create a key in your provider dashboard. For Vercel, use an AI Gateway key.</li>
+<li>Open <strong>Settings → My paid AI APIs</strong>. Select the provider, paste your key and click <strong>Check key and show models</strong>.</li>
+<li>Choose a model and save it for text agents. Confirm each request before sharing material and accepting charges.</li>
+</ol>
+<p><strong>Costs.</strong> Checking the key loads the model list. The provider sets generation prices. Studio request limits also apply.</p>
+<p class="access-links"><a href="https://openrouter.ai/settings/keys">OpenRouter Keys</a><a href="https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys&amp;title=AI+Gateway+API+Keys">Keys to Vercel AI Gateway</a><a href="https://platform.openai.com/api-keys">OpenAI keys</a><a hreflang="ru" href="https://github.com/Zero8One8/AI/blob/codex/own-footage-pilot/docs/ru/paid-ai-providers.md">Detailed instruction</a></p>
+</div>
+</details>
+<details id="access-images">
+<summary>Images from text and AI frames for storyboarding</summary>
+<div class="access-detail">
+<p><strong>APInex.</strong> Connect <a href="#access-apinex">your own key</a>, then open Images. Choose an image model and review its price before generating. The free text quota does not cover images.</p>
+<p><strong>OpenAI.</strong> The operator enables image generation and configures <code>OPENAI_API_KEY</code> on the server. Check your generation budget before starting. Text agent keys are configured separately.</p>
+<p class="access-links"><a hreflang="ru" href="https://github.com/Zero8One8/AI/blob/codex/own-footage-pilot/docs/ru/rukovodstvo-polzovatelya-v9.md#генерация-изображений">Instructions for images</a></p>
+</div>
+</details>
+<details id="access-video">
+<summary>AI video via Runway, Luma, Replicate or SkyReels</summary>
+<div class="access-detail">
+<ol>
+<li>Get a Runway API key, Luma Dream Machine key or Replicate token from the provider dashboard.</li>
+<li>As an owner or admin, go to <strong>Video → Nine-scene assembly → AI generation</strong>. Select the provider and save your key. The operator must enable this integration first.</li>
+<li>Select a storyboard version and model. Review the estimate and confirm generation separately.</li>
+</ol>
+<p><strong>Two possible costs.</strong> The studio can reserve internal credits according to its own valuation. The service can separately charge money from your key account. The studio limit limits the studio reserve. The Replicate trial quota depends on the account and model, the balance is checked in the Replicate office.</p>
+<p><strong>SkyReels-V2 on your GPU.</strong> In 9 Scenes Assembly, download the task, run it on a machine with an NVIDIA GPU, and upload the MP4 back to the selected scene. No video service key is required for this circuit. Own or rented GPU and file storage are paid separately if necessary.</p>
+<p class="access-links"><a href="https://dev.runwayml.com/">Runway API dashboard ↗</a><a href="https://lumalabs.ai/api">Luma API ↗</a><a href="https://replicate.com/account/api-tokens">Replicate tokens</a><a hreflang="ru" href="https://github.com/Zero8One8/AI/blob/codex/own-footage-pilot/docs/ru/skyreels-instagram-agent.md">Launch of SkyReels</a></p>
+</div>
+</details>
+<details id="access-avatar">
+<summary>AI presenters and avatars with HeyGen</summary>
+<div class="access-detail">
+<p>Create a <strong>HeyGen API key</strong>. The operator sets <code>STUDIO_HEYGEN_API_KEY</code> on the server and enables access for your organization. Open AI presenters, select a presenter and voice, and review the cost before generating.</p>
+<p><strong>Costs.</strong> The price and quotas are determined by HeyGen's account, and the result is checked and stored in the media library for further editing.</p>
+<p class="access-links"><a href="https://www.heygen.com/blog/heygen-api-guide">How to get the HeyGen key</a><a hreflang="ru" href="https://github.com/Zero8One8/AI/blob/codex/own-footage-pilot/docs/ru/ai-presenter.md">Set up your presenter ↗</a></p>
+</div>
+</details>
+<details id="access-publish">
+<summary>YouTube, Instagram and Telegram</summary>
+<div class="access-detail">
+<p>For YouTube and Instagram, the administrator connects the account through the official login window in the section <strong>"Publications"</strong>. The operator first configures the Google and Meta apps and includes the background submission. For Telegram, the operator sets up a separate bot and a permitted channel. The bot must have publishing rights.</p>
+<p><strong>Costs.</strong> You don't need a text or video model key to send a finished video. For self-sending, consider hosting settings, storage and site restrictions. The agreed package can also be downloaded and published manually.</p>
+<p class="access-links"><a hreflang="ru" href="https://github.com/Zero8One8/AI/blob/codex/own-footage-pilot/docs/ru/social-publishing-v7_10_45.md">Setup of publications</a></p>
+</div>
+</details>
+</div>
+</div>
+</section>
+</main>
+<footer class="shell footer"><span>FrameMetodStudio</span><span>Visual demo</span><a href="https://github.com/Zero8One8/AI">Project on GitHub</a></footer>
+</body>
+</html>
