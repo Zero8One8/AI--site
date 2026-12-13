@@ -344,3 +344,22 @@ h2{font-size:clamp(25px,3vw,39px);letter-spacing:-.055em;margin:0}
 .panel-demo-note{font-size:13px;line-height:1.55;color:#becbdc;margin:0}
 @media(max-width:900px){.panel-frame{aspect-ratio:1}.floating-panel span{font-size:2.25cqw}.floating-panel{min-height:13cqw}}
 @media(max-width:550px){.panel-frame{aspect-ratio:.88}.panel-frame>img{width:120%;left:-10%}.floating-panel{min-height:15cqw}.floating-panel strong{font-size:3cqw}.floating-panel span{font-size:2.55cqw}.floating-panel svg{width:4cqw}.panel-transport{gap:5px}.panel-scrubber{order:4;flex-basis:100%}#panel-clock{margin-left:auto}}
+.splice{padding-block:68px;scroll-margin-top:20px}
+.splice-board,.splice-list{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(18px,3vw,44px)}
+.splice-board{padding:clamp(16px,3vw,36px);background:#1c1b19;border:1px solid var(--line);border-radius:24px;margin-block:32px}
+.splice-screen{position:relative;aspect-ratio:16/9;overflow:hidden;background:black;border-radius:14px}
+.splice-screen img{position:absolute;width:100%;height:100%;object-fit:cover}
+.splice-row,.splice-reel{display:flex;align-items:center;justify-content:space-between;margin-block:14px;gap:5px}
+.splice-reel span{flex:1;background:#755040;border-radius:6px;padding:12px;font:12px var(--mono)}
+.splice-reel span+span{background:#345254}
+.splice input{width:100%;accent-color:var(--orange);margin:10px 0}
+.splice button{border-radius:10px;padding:11px 13px;background:#292824;color:var(--ink);border:1px solid #49453e}
+.splice button[aria-pressed=true],#splice-play{background:var(--orange);border-color:transparent;color:#211510}
+.splice output{font:13px var(--mono)}
+.splice-side a{color:var(--orange)}
+.splice h3{font-size:21px;letter-spacing:-.04em;margin:8px 0}
+.splice p:not(.eyebrow){color:#c5beb2;line-height:1.55}
+#splice-options{display:flex;flex-wrap:wrap;gap:7px;margin:20px 0 28px}
+.splice-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+.splice-list article{border-top:1px solid #403b36;padding-top:16px}
+@media(max-width:840px){.splice-board,.splice-list{grid-template-columns:minmax(0,1fr)}.splice{padding-block:38px}}

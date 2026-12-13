@@ -6,16 +6,17 @@
 <meta name="description" content="FrameMetodStudio — редакционная методика, AI-генерация и аватары, монтаж, согласование и публикация видео.">
 <title>FrameMetodStudio — от идеи до публикации</title>
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=8">
+<link rel="stylesheet" href="styles.css?v=9">
 <script src="studio.js?v=7" defer></script>
 <script src="panels.js?v=8" defer></script>
+<script src="splice.js" defer></script>
 </head>
 <body>
 <header class="site-header">
   <div class="shell nav">
     <a href="./" class="brand"><img src="assets/mark.svg" width="35" height="35" alt=""><span>FrameMetod<strong>Studio</strong></span></a>
     <nav aria-label="Разделы сайта"><a href="#method">Методика</a><a href="#platform">Возможности</a><a href="#effects">Стили монтажа</a><a href="#hero-panels">Панели в кадре</a><a href="#publishing">Публикация</a><a href="#costs">Оплата и ключи</a></nav>
-    <a class="button nav-button" href="#effects">К демо <span aria-hidden="true">↗</span></a>
+    <a class="button nav-button" href="#editor">К демо <span aria-hidden="true">↗</span></a>
   </div>
 </header>
 <main>
@@ -24,7 +25,7 @@
       <p class="eyebrow"><span></span> ВИДЕОСТУДИЯ ПОЛНОГО ЦИКЛА</p>
       <h1>От идеи<br>до <em>выпуска.</em></h1>
       <p class="lede">Проверь идею по методике. Создай кадры и AI-ведущих или загрузи свои записи. Собери видео, согласуй выпуск и опубликуй его в соцсетях.</p>
-      <div class="actions"><a class="button primary" href="#method">Как работает методика <span aria-hidden="true">↓</span></a><a class="method-link" href="#platform">Посмотреть возможности ↓</a><a class="method-link" href="#costs">Что бесплатно и как подключить ключи ↓</a><a class="method-link" href="#hero-panels">Попробовать панели вокруг героя ↓</a></div>
+      <div class="actions"><a class="button primary" href="#method">Как работает методика <span aria-hidden="true">↓</span></a><a class="method-link" href="#editor">Попробовать монтаж ↓</a><a class="method-link" href="#platform">Посмотреть возможности ↓</a><a class="method-link" href="#costs">Что бесплатно и как подключить ключи ↓</a><a class="method-link" href="#hero-panels">Попробовать панели вокруг героя ↓</a></div>
     </div>
     <div class="editor" aria-label="Визуальный макет студии">
       <div class="editor-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span id="project">Проект / Выше облаков</span><span id="format">16:9</span></div>
@@ -85,6 +86,32 @@
           <input id="scrub" type="range" min="0" max="16" step="0.1" value="4" aria-label="Позиция на таймлайне">
         </div>
       </div>
+    </div>
+  </section>
+  <section class="shell splice" id="editor">
+    <div class="section-heading"><div><p class="eyebrow"><span></span> МОНТАЖНАЯ</p><h2>Собери свой ритм</h2></div><p>Попробуй переход на двух фотографиях. Выбирай эффект и тяни ползунок, чтобы увидеть стык. В студии так соединяются фрагменты твоих видео.</p></div>
+    <div class="splice-board">
+      <div>
+        <div class="splice-screen"><img src="assets/alpine.webp" alt="Горный хребет"><img src="assets/generated-scene.webp" alt="Поезд в горах"></div>
+        <div class="splice-row"><button type="button" id="splice-play">▶ Проверить стык</button><output id="splice-time"></output></div>
+        <div class="splice-reel"><span>01 · Вершина</span><span>02 · Путь</span></div>
+        <input type="range" id="splice-clock" aria-label="Положение в демо" min="0" max="5" step=".01" value="2.5">
+      </div>
+      <div class="splice-side">
+        <h3>Переход между клипами</h3>
+        <div id="splice-options"></div>
+        <label>Перекрытие <output id="splice-value"></output><input type="range" min=".1" max="2" step=".1" value="1" id="splice-length"></label>
+        <p id="splice-note"></p>
+        <a href="#hero-panels">Расставить карточки на кадре ↗</a>
+      </div>
+    </div>
+    <div class="splice-list">
+      <article><h3>Нарезка и склейка</h3><p>До 12 фрагментов и трёх минут в Motivate. Разрежь запись, удали паузу, поменяй планы местами. Сохрани нарезку и открой её в другой день.</p></article>
+      <article><h3>Голос поверх музыки</h3><p>Настрой оригинал, музыку и озвучку. Проверь волну файла и момент вступления. Музыка может плавно затихать и приглушаться, пока звучит озвучка. Послушай общий микс перед экспортом.</p></article>
+      <article><h3>Движение за рукой</h3><p>Перетащи свет или карточку прямо в кадре. В Motivate по шести кадрам записи можно построить маршрут за пальцем или попробовать захват щипком. Проверь точки вручную, особенно при быстрых движениях.</p></article>
+      <article><h3>Семь стилей на весь экран</h3><p>Переключай оформление в одной монтажной. В Motivate есть шкала карточек, света и субтитров. В шести стилях гайда двигай шаги со скриншотами. У двух режимов свои черновики.</p></article>
+      <article><h3>Свой мультфильм</h3><p>Собери сцены с персонажами или иллюстрациями. Выбирай движение камеры, музыку и голос для каждой реплики. Русская и английская озвучка работают локально.</p></article>
+      <article><h3>Какие Reels выстрелили?</h3><p>Загрузи CSV или JSON со своими роликами и конкурентами. Сравни просмотры с медианой каждого аккаунта и передай лучшие примеры сценаристу. Для свежего сбора нужен отдельный токен Apify.</p></article>
     </div>
   </section>
   <section class="shell style-catalog" id="effects" aria-labelledby="effect-title">
@@ -366,7 +393,7 @@
         <details id="access-text">
           <summary>Сценарии, Instagram-редактор и подписи через платный AI</summary>
           <div class="access-detail">
-            <p>Подойдут ключи <strong>OpenRouter</strong> или <strong>Vercel AI Gateway</strong> для выбора моделей разных разработчиков. Можно подключить напрямую OpenAI, Anthropic, Google Gemini, DeepSeek, Mistral, Groq, xAI или APInex в платном режиме.</p>
+            <p>Для AnyModel открой «Проекты» → «Подключить AnyModel». Владелец или администратор вставляет ключ из <a href="https://anymodel.org/app/dashboard">кабинета AnyModel</a>, загружает модели и выбирает текстовую. Активный платный API действует для всей организации.</p><p>Подойдут ключи <strong>OpenRouter</strong> или <strong>Vercel AI Gateway</strong> для выбора моделей разных разработчиков. Можно подключить напрямую OpenAI, Anthropic, Google Gemini, DeepSeek, Mistral, Groq, xAI или APInex в платном режиме.</p>
             <ol>
               <li>Создайте ключ <strong>в кабинете выбранного поставщика</strong>. Для Vercel нужен ключ AI Gateway, для OpenRouter — ключ OpenRouter.</li>
               <li>В студии откройте <strong>«Настройки» → «Мои платные AI API»</strong>. Выберите поставщика, вставьте ключ и нажмите <strong>«Проверить ключ и показать модели»</strong>.</li>
