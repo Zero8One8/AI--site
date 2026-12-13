@@ -6,9 +6,9 @@
 <meta name="description" content="FrameMetodStudio — редакционная методика, AI-генерация и аватары, монтаж, согласование и публикация видео.">
 <title>FrameMetodStudio — от идеи до публикации</title>
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=7">
+<link rel="stylesheet" href="styles.css?v=8">
 <script src="studio.js?v=7" defer></script>
-<script src="panels.js" defer></script>
+<script src="panels.js?v=8" defer></script>
 </head>
 <body>
 <header class="site-header">
@@ -137,35 +137,39 @@
     </div>
   </section>
   <section class="shell hero-panels" id="hero-panels" aria-labelledby="hero-panels-title">
-    <div class="section-heading"><div><p class="eyebrow"><span></span> МОНТАЖ ПОВЕРХ ВИДЕО</p><h2 id="hero-panels-title">Панели вокруг героя</h2></div><p>Разместите таблички слева и справа. Подведите их к жесту, раскройте пояснение и уберите в нужный момент.</p></div>
+    <div class="section-heading"><div><p class="eyebrow"><span></span> МОНТАЖ ПОВЕРХ ВИДЕО</p><h2 id="hero-panels-title">Панели вокруг героя</h2></div><p>Пять карточек с каждой стороны. Выберите любую в кадре, измените оформление и задайте, как она двигается вслед за жестом.</p></div>
     <div class="panel-editor">
       <div class="panel-stage">
         <div class="panel-frame" id="panel-frame" aria-label="Демонстрационный кадр с табличками">
-          <span class="panel-frame-tag">ПРЕДПРОСМОТР</span>
           <img src="assets/presenter-cutout.webp" width="620" height="774" alt="Ведущая в студии" loading="lazy">
-          <div id="panel-visuals" aria-hidden="true"></div>
+          <div id="panel-visuals"></div>
           <div id="panel-markers" aria-hidden="true"></div>
         </div>
         <div class="panel-transport">
+          <button class="chip" id="panel-restart" type="button" aria-label="Смотреть с начала">↺</button>
           <button class="chip" id="panel-play" type="button">Воспроизвести</button>
           <label class="panel-scrubber">Время <input id="panel-time" type="range" min="0" max="8" step=".05" value="3"></label>
           <output id="panel-clock" for="panel-time">3,00 / 8 с</output>
         </div>
+        <p class="panel-demo-note">Демо на фото · Нажмите ↺, чтобы увидеть появление карточек. В студии на своём видео можно отметить контрастную деталь руки, и карточка будет следовать за ней.</p>
       </div>
       <div class="panel-inspector">
+        <div class="panel-count">Карточки в кадре <output id="panel-count"></output></div>
         <div class="panel-choose">
-          <label>Табличка<select id="panel-selection"></select></label>
+          <label>Выбрана<select id="panel-selection"></select></label>
           <button type="button" class="chip" id="panel-add">Добавить</button><button type="button" class="chip" id="panel-remove">Удалить</button>
         </div>
         <div class="panel-fields">
           <label class="panel-wide">Заголовок <input id="panel-title" type="text" maxlength="48"></label>
           <label class="panel-wide">Информация <textarea id="panel-body" rows="2" maxlength="120"></textarea></label>
+          <label>Вид <select id="panel-kind"><option value="badge">Капсула</option><option value="tile">Плашка</option><option value="line">Акцент</option><option value="glass">Стекло</option><option value="metric">Число</option></select></label>
+          <label>Значок <select id="panel-icon"></select></label>
           <label>Цвет <input id="panel-color" type="color"></label>
           <label>Непрозрачность <input id="panel-alpha" type="range" min="0" max="100"><output id="panel-alpha-value"></output></label>
           <label>Показать с <input id="panel-start" type="number" min="0" max="7.9" step=".1"></label>
           <label>Скрыть на <input id="panel-end" type="number" min=".1" max="8" step=".1"></label>
         </div>
-        <details open class="panel-path">
+        <details class="panel-path" id="panel-path">
           <summary>Маршрут</summary>
           <div class="panel-fields">
             <label class="panel-wide">Точка <select id="panel-point"></select></label>
@@ -174,7 +178,7 @@
             <label>Вертикаль, % <input id="panel-point-y" type="number" min="0" max="100" step="1"></label>
           </div>
           <div class="panel-point-actions"><button type="button" class="chip" id="panel-point-add">Добавить точку</button><button type="button" class="chip" id="panel-point-remove">Удалить точку</button></div>
-          <small>Нажмите на кадр, чтобы переставить выбранную точку. В рабочей студии табличку также можно привязать к отмеченной детали руки.</small>
+          <small>При открытом маршруте нажмите на кадр для установки точки. Процент задаёт момент движения от появления до скрытия карточки. Закройте маршрут для выбора карточек в кадре.</small>
         </details>
       </div>
     </div>
