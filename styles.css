@@ -413,3 +413,9 @@ h2{font-size:clamp(25px,3vw,39px);letter-spacing:-.055em;margin:0}
 #friends details{margin:14px 0;font-size:15px;line-height:1.5;color:#ded3cc}
 #friends summary{cursor:pointer;color:#ffc5aa;font-weight:600;margin-bottom:8px}
 @media(max-width:480px){#friends .ff-tiers b{display:block;font-size:20px}.ff-tiers{gap:5px}#friends .ff-calc{padding:12px}}
+.creatorTerms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr));gap:10px;width:100%;margin-top:18px}
+.creatorTerms>div{display:grid;align-content:start;gap:6px;padding:16px;border:1px solid #ffffff30;background:#171413;border-radius:15px}
+.creatorTerms>div+div{background:#41271b;border-color:var(--orange)}
+.creatorTerms strong{font-size:clamp(28px,3.1vw,42px);letter-spacing:-.05em;line-height:1.14;white-space:nowrap}
+.creatorTerms small{color:#ddcfc5}
+.plans .creatorSaving{color:#ffb395;font-weight:600}
