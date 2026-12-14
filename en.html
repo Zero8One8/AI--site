@@ -7,7 +7,7 @@ html
 <meta content="FrameMetodStudio combines an editorial method with AI generation, avatars, video editing, review and publishing." name="description"/>
 <title>FrameMetodStudio · From idea to release</title>
 <link href="assets/mark.svg" rel="icon" type="image/svg+xml"/>
-<link href="styles.css?v=14" rel="stylesheet"/>
+<link href="styles.css?v=15" rel="stylesheet"/>
 <script defer="" src="en-studio.js?v=1"></script>
 <script defer="" src="en-panels.js?v=1"></script>
 <script defer="" src="en-splice.js?v=1"></script>
@@ -18,7 +18,7 @@ html
 <div class="shell nav">
 <a class="brand" href="en.html"><img alt="" height="35" src="assets/mark.svg" width="35"/><span>FrameMetod<strong>Studio</strong></span></a>
 <a aria-label="Русский" class="locale" href="index.html" hreflang="ru" lang="ru">RU</a>
-<nav aria-label="Sections of the site"><a href="#method">Method</a><a href="#platform">Features</a><a href="#effects">Editing styles</a><a href="#hero-panels">On-screen cards</a><a href="#publishing">Publishing</a><a href="#costs">Pricing &amp; API keys</a></nav>
+<nav aria-label="Sections of the site"><a href="#method">Method</a><a href="#script-form">Your script</a><a href="#editor">Editor</a><a href="#effects">7 styles</a><a href="#hero-panels">Cards</a><a href="#glow-settings">Glow</a><a href="#cartoon">Animation</a><a href="#platform">Features</a><a href="#access-video">AI video</a><a href="#access-avatar">Avatars</a><a href="#publishing">Publishing</a><a href="#costs">Pricing</a><a href="#friends">Invitations</a><a href="#keys">Free & API keys</a></nav>
 <a class="button nav-button" href="#editor">Try it <span aria-hidden="true">↗</span></a>
 </div>
 </header>
@@ -220,7 +220,7 @@ html
 </div>
 </section>
 <section class="shell extra-effects">
-<details id="extra-effects"><summary>Additional effects settings</summary>
+<details id="extra-effects" open><summary>Additional effects settings</summary>
 <p>The glow can be used in a separate layer in the editing.</p>
 <button aria-pressed="false" class="feature" data-mode="glow" id="glow-settings" type="button"><span><strong>Glowing · seven points</strong><small>Choose any combination of points</small></span><span aria-hidden="true" class="arrow">↗</span></button>
 </details>
@@ -267,7 +267,7 @@ html
 <small>The text stays in the tab open. This is a demonstration of editorial cues.</small>
 </form>
 </div>
-<details class="story-example" id="story">
+<details class="story-example" id="story" open>
 <summary>Watch how the nine stages turn into frames</summary>
 <p><strong>Example.</strong> The title is "How I Found the Path in the Fog," and the cover is a missing trail and a visible landmark, and the promise is to show what helped me come back.</p>
 <ol>
@@ -367,14 +367,15 @@ html
 <div class="ff-result" aria-live="polite" aria-atomic="true"><strong id="rewardTitle"></strong><span id="rewardNext"></span><span id="rewardAI"></span></div>
 </div>
 <small>Move the slider or choose a level to try the calculator. Pilot access lasts while enough subscriptions stay active. The demo QR code opens this page.</small>
-<details><summary>Which payments count and how do credits work?</summary>
+<details open><summary>Which payments count and how do credits work?</summary>
 We count direct referrals with a full monthly or annual payment via Stripe or YooKassa. One annual subscription counts as one friend for its paid term. Refunds and open disputes are excluded. Only one active organization per owner counts.
 <br><br>Bonuses are used before personal credits. Each charge frees up allowance after 30 days. Spend 400 ₽ on Pro and move to Studio with no pending reservations, and you have 1,100 ₽ left. Credits cannot be cashed out or used to pay bills for your own keys.
 <br><br>Stripe renewals stay on by default. Owners can enable renewal protection in Billing. Check your renewal status in Stripe and close any old unpaid checkouts.</details>
 <script src="friends.js?v=1" defer></script></div>
 <video aria-label="Play sample invitation" controls playsinline preload="none" poster="assets/en-demo.jpg?v=2" width="720" height="1280" src="assets/en-demo.mp4?v=2"></video>
 </section>
-<h3 class="key-guide">API keys and extra costs</h3>
+<h3 class="key-guide" id="keys">What’s free and how to connect API keys</h3>
+<p class="key-intro">Start with the story method and your own footage. Choose an AI service for your task. Find out where to get an API key, where to enter it and when extra charges may apply.</p>
 <div class="access-overview">
 <article>
 <h3>Free preview</h3>

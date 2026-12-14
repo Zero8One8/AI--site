@@ -419,3 +419,17 @@ h2{font-size:clamp(25px,3vw,39px);letter-spacing:-.055em;margin:0}
 .creatorTerms strong{font-size:clamp(28px,3.1vw,42px);letter-spacing:-.05em;line-height:1.14;white-space:nowrap}
 .creatorTerms small{color:#ddcfc5}
 .plans .creatorSaving{color:#ffb395;font-weight:600}
+
+/* Keep the full section index available on touch screens. */
+.site-header .nav{display:flex;flex-wrap:wrap;gap:10px 16px;padding-block:14px}
+.site-header .nav .locale{margin-left:auto}
+.site-header .nav nav{display:flex;order:5;flex:1 0 100%;flex-wrap:wrap;justify-content:center;gap:3px 6px;padding-top:10px;border-top:1px solid var(--line);font-size:14px}
+.site-header .nav nav a{display:flex;align-items:center;justify-content:center;padding:8px 10px;border-radius:7px;text-align:center}
+.site-header .nav nav a:is(:hover,:focus-visible){background:#34231c}
+.key-intro{line-height:1.55;color:#cfc5bd;max-width:72ch}
+@media(max-width:760px){
+ .site-header .nav nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;font-size:13px}
+ .site-header .nav nav a{background:#211f1d;padding:6px 2px;min-height:40px;overflow-wrap:anywhere}
+ .site-header .nav nav a:last-child{grid-column:span 2;color:#ffb395}
+}
+@media(max-width:370px){.site-header .nav nav{font-size:12px}.site-header .nav{column-gap:5px}}

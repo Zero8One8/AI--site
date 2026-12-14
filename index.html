@@ -7,7 +7,7 @@
 <meta name="description" content="FrameMetodStudio — редакционная методика, AI-генерация и аватары, монтаж, согласование и публикация видео.">
 <title>FrameMetodStudio — от идеи до публикации</title>
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=14">
+<link rel="stylesheet" href="styles.css?v=15">
 <script src="studio.js?v=7" defer></script>
 <script src="panels.js?v=8" defer></script>
 <script src="splice.js" defer></script>
@@ -18,7 +18,7 @@
   <div class="shell nav">
     <a href="./" class="brand"><img src="assets/mark.svg" width="35" height="35" alt=""><span>FrameMetod<strong>Studio</strong></span></a>
     <a class="locale" lang="en" hreflang="en" href="en.html" aria-label="English">EN</a>
-    <nav aria-label="Разделы сайта"><a href="#method">Методика</a><a href="#platform">Возможности</a><a href="#effects">Стили монтажа</a><a href="#hero-panels">Панели в кадре</a><a href="#publishing">Публикация</a><a href="#costs">Тарифы и ключи</a></nav>
+    <nav aria-label="Разделы сайта"><a href="#method">Методика</a><a href="#script-form">Свой сценарий</a><a href="#editor">Монтаж</a><a href="#effects">7 стилей</a><a href="#hero-panels">Карточки</a><a href="#glow-settings">Свечение</a><a href="#cartoon">Мультфильмы</a><a href="#platform">Возможности</a><a href="#access-video">AI-видео</a><a href="#access-avatar">Аватары</a><a href="#publishing">Публикация</a><a href="#costs">Тарифы</a><a href="#friends">Приглашения</a><a href="#keys">Бесплатно и API</a></nav>
     <a class="button nav-button" href="#editor">К демо <span aria-hidden="true">↗</span></a>
   </div>
 </header>
@@ -221,7 +221,7 @@
     </div>
   </section>
   <section class="shell extra-effects">
-    <details id="extra-effects"><summary>Дополнительные настройки эффектов</summary>
+    <details id="extra-effects" open><summary>Дополнительные настройки эффектов</summary>
       <p>Свечение можно использовать отдельным слоем в монтаже.</p>
       <button class="feature" id="glow-settings" type="button" data-mode="glow" aria-pressed="false"><span><strong>Свечение · семь точек</strong><small>Выберите любое сочетание точек</small></span><span class="arrow" aria-hidden="true">↗</span></button>
     </details>
@@ -268,7 +268,7 @@
         <small>Текст остаётся в открытой вкладке. Это демонстрация редакторских подсказок.</small>
       </form>
     </div>
-    <details class="story-example" id="story">
+    <details class="story-example" id="story" open>
       <summary>Посмотреть, как девять этапов превращаются в кадры</summary>
       <p><strong>Пример.</strong> Заголовок «Как я нашёл тропу в тумане». Обложка — пропавшая тропа и видимый ориентир. Обещание — показать, что помогло вернуться.</p>
       <ol>
@@ -368,14 +368,15 @@
 <div class="ff-result" aria-live="polite" aria-atomic="true"><strong id="rewardTitle"></strong><span id="rewardNext"></span><span id="rewardAI"></span></div>
 </div>
 <small>Передвиньте ползунок или выберите уровень. Это пример расчёта. В пилоте уровень действует, пока хватает активных подписок. QR-код в ролике открывает эту страницу.</small>
-<details><summary>Как считаются подписки и расходы на AI?</summary>
+<details open><summary>Как считаются подписки и расходы на AI?</summary>
 Засчитываем прямые приглашения с полной оплатой месяца или года через Stripe или ЮKassa. Одна годовая подписка учитывается как один друг на весь оплаченный срок. Возвраты и открытые споры исключаются. У одного владельца учитывается одна активная организация.
 <br><br>Сначала тратятся бонусы, потом личные кредиты. Каждая потраченная сумма освобождает лимит через 30 дней. Потратили 400 ₽ на Pro и перешли на Studio? Останется 1 100 ₽ без учёта резервов. Бонусы не выводятся и не оплачивают счета по вашим ключам.
 <br><br>Автопродление Stripe сохраняется по умолчанию. Владелец может включить защиту в разделе оплаты. Проверьте статус продления в Stripe и закройте старые неоплаченные счета.</details>
 <script src="friends.js?v=1" defer></script></div>
 <video aria-label="Посмотреть пример приглашения" controls playsinline preload="none" poster="assets/ru-demo.jpg?v=2" width="720" height="1280" src="assets/ru-demo.mp4?v=2"></video>
 </section>
-<h3 class="key-guide">API-ключи и дополнительные расходы</h3>
+<h3 class="key-guide" id="keys">Что бесплатно и как подключить ключи</h3>
+<p class="key-intro">Начните с методики и монтажа своих записей. Для AI-генерации выберите сервис под задачу. Ниже указано, где взять ключ, куда его вставить и когда возможны дополнительные расходы.</p>
     <div class="access-overview">
       <article>
         <h3>Бесплатное превью</h3>
