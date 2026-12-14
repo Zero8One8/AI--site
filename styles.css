@@ -392,3 +392,24 @@ h2{font-size:clamp(25px,3vw,39px);letter-spacing:-.055em;margin:0}
 #friends small{display:block;line-height:1.5;color:#c9bcb2;max-width:73ch}
 #friends video{display:block;width:100%;height:auto;border:1px solid #ffffff33;border-radius:16px}
 @media(max-width:760px){#friends{grid-template-columns:minmax(0,1fr)}#friends video{max-width:260px;justify-self:center}}
+
+/* Frame Friends calculator */
+#friends>div{min-width:0}
+#friends .ff-calc{background:#141313;border:1px solid #ffffff21;border-radius:20px;padding:clamp(14px,2vw,26px);margin-bottom:18px}
+.ff-calc label,.ff-result{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.ff-calc output{color:var(--orange);font:600 28px var(--mono)}
+#paidFriends{display:block;width:100%;margin:10px 0 14px;padding:0;height:28px;appearance:none;background:linear-gradient(to right,var(--orange) var(--fill),#504944 var(--fill)) left center/100% 5px no-repeat;cursor:pointer}
+#paidFriends::-webkit-slider-thumb{appearance:none;width:20px;height:20px;border-radius:50%;background:#fff1e9;border:4px solid var(--orange)}
+#paidFriends::-moz-range-thumb{background:#fff1e9;border:4px solid var(--orange);border-radius:50%}
+.ff-tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#friends .ff-tiers button{min-width:0;min-height:74px;background:#262322;border:1px solid #423c38;color:var(--ink);border-radius:12px;cursor:pointer;padding:10px 3px;font:600 clamp(12px,1.1vw,16px)/1.5 system-ui}
+#friends .ff-tiers button[aria-pressed=true]{background:#42271f;border-color:var(--orange)}
+#friends .ff-tiers button:hover{border-color:var(--ink)}
+.ff-tiers span{display:block;font-weight:400;color:#ecd1c2}
+.ff-result{margin-top:18px;flex-wrap:wrap;gap:6px 15px}
+#rewardTitle{font-size:23px;letter-spacing:-.035em}
+#rewardNext{color:#fbb89c;font-size:14px}
+#rewardAI{flex-basis:100%;color:#eee0d7;line-height:1.45}
+#friends details{margin:14px 0;font-size:15px;line-height:1.5;color:#ded3cc}
+#friends summary{cursor:pointer;color:#ffc5aa;font-weight:600;margin-bottom:8px}
+@media(max-width:480px){#friends .ff-tiers b{display:block;font-size:20px}.ff-tiers{gap:5px}#friends .ff-calc{padding:12px}}

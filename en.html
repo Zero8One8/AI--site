@@ -7,7 +7,7 @@ html
 <meta content="FrameMetodStudio combines an editorial method with AI generation, avatars, video editing, review and publishing." name="description"/>
 <title>FrameMetodStudio · From idea to release</title>
 <link href="assets/mark.svg" rel="icon" type="image/svg+xml"/>
-<link href="styles.css?v=12" rel="stylesheet"/>
+<link href="styles.css?v=13" rel="stylesheet"/>
 <script defer="" src="en-studio.js?v=1"></script>
 <script defer="" src="en-panels.js?v=1"></script>
 <script defer="" src="en-splice.js?v=1"></script>
@@ -347,15 +347,28 @@ html
     <a href="#access-text">How to connect a key ↗</a>
   </article>
 </div>
-<p class="next-plans"><strong>Pro &amp; Studio</strong> <span>Coming soon</span> AI credits included with your subscription.</p>
+<p class="next-plans"><strong>Pro &amp; Studio</strong> <span>Coming soon</span> Standalone subscriptions are coming. See referral access below.</p>
 <section id="friends" aria-labelledby="friends-title">
 <div><p class="eyebrow"><span></span> FRAME FRIENDS · PILOT</p>
-<h3 id="friends-title">Create together</h3>
+<h3 id="friends-title">Unlock plans with friends</h3>
 <p>Choose a theme, write two lines and pick a soundtrack. The studio turns your invitation into an 8-second clip with a personal QR code. Save the MP4 for Stories or share the image and caption.</p>
-<strong>Access with active paid referrals</strong>
-<ul><li><b>6</b> Creator</li><li><b>12</b> Pro</li><li><b>30</b> Studio</li></ul>
-<small>Direct referrals count with a full monthly Stripe payment or a full 30-day Creator payment through YooKassa. Access lasts while enough subscriptions stay active. Existing payments continue. The demo QR opens this page.</small></div>
-<video aria-label="Play sample invitation" controls playsinline preload="none" poster="assets/en-demo.jpg" width="720" height="1280" src="assets/en-demo.mp4"></video>
+<div class="ff-calc">
+<label for="paidFriends">How many friends have active subscriptions? <output for="paidFriends">12</output></label>
+<input type="range" id="paidFriends" min="0" max="36" value="12" step="1">
+<div class="ff-tiers">
+<button type="button" data-friends="6" data-tier="Creator" data-rub="0"><b>6</b> Creator<span>Your keys</span></button>
+<button type="button" data-friends="12" data-tier="Pro" data-rub="500"><b>12</b> Pro<span>500 ₽ AI</span></button>
+<button type="button" data-friends="30" data-tier="Studio" data-rub="1500"><b>30</b> Studio<span>1 500 ₽ AI</span></button>
+</div>
+<div class="ff-result" aria-live="polite" aria-atomic="true"><strong id="rewardTitle"></strong><span id="rewardNext"></span><span id="rewardAI"></span></div>
+</div>
+<small>Move the slider or choose a level to try the calculator. Pilot access lasts while enough subscriptions stay active. The demo QR code opens this page.</small>
+<details><summary>Which payments count and how do credits work?</summary>
+We count direct referrals with a full monthly Stripe payment or a full 30-day Creator payment through YooKassa. Refunds and open disputes are excluded. Only one active organization per owner counts.
+<br><br>Bonuses are used before personal credits. Each charge frees up allowance after 30 days. Spend 400 ₽ on Pro and move to Studio with no pending reservations, and you have 1,100 ₽ left. Credits cannot be cashed out or used to pay bills for your own keys.
+<br><br>Stripe renewals stay on by default. Owners can enable renewal protection in Billing. Check your renewal status in Stripe and close any old unpaid checkouts.</details>
+<script src="friends.js?v=1" defer></script></div>
+<video aria-label="Play sample invitation" controls playsinline preload="none" poster="assets/en-demo.jpg?v=2" width="720" height="1280" src="assets/en-demo.mp4?v=2"></video>
 </section>
 <h3 class="key-guide">API keys and extra costs</h3>
 <div class="access-overview">

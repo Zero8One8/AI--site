@@ -7,7 +7,7 @@
 <meta name="description" content="FrameMetodStudio — редакционная методика, AI-генерация и аватары, монтаж, согласование и публикация видео.">
 <title>FrameMetodStudio — от идеи до публикации</title>
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=12">
+<link rel="stylesheet" href="styles.css?v=13">
 <script src="studio.js?v=7" defer></script>
 <script src="panels.js?v=8" defer></script>
 <script src="splice.js" defer></script>
@@ -348,15 +348,28 @@
         <a href="#access-text">Как подключить ключ ↗</a>
       </article>
     </div>
-    <p class="next-plans"><strong>Pro и Studio</strong> <span>Скоро</span> Кредиты на AI-генерацию войдут в подписку.</p>
+    <p class="next-plans"><strong>Pro и Studio</strong> <span>Скоро</span> Отдельные подписки готовятся к запуску. Условия доступа по приглашениям — ниже.</p>
     <section id="friends" aria-labelledby="friends-title">
 <div><p class="eyebrow"><span></span> FRAME FRIENDS · ПИЛОТ</p>
-<h3 id="friends-title">Пригласи друзей в студию</h3>
-<p>Выбери оформление, напиши две фразы и добавь музыку. Студия соберёт восьмисекундное приглашение с твоим QR-кодом. Скачай MP4 для Stories или поделись картинкой и текстом.</p>
-<strong>Сколько друзей с подпиской нужно для каждого уровня</strong>
-<ul><li><b>6</b> Creator</li><li><b>12</b> Pro</li><li><b>30</b> Studio</li></ul>
-<small>Учитываются прямые приглашения с полной оплатой месяца через Stripe или тарифа Creator на 30 дней через ЮKassa. Уровень действует, пока хватает активных подписок. Автоплатёж не отменяется. В примере QR-код открывает эту страницу.</small></div>
-<video aria-label="Посмотреть пример приглашения" controls playsinline preload="none" poster="assets/ru-demo.jpg" width="720" height="1280" src="assets/ru-demo.mp4"></video>
+<h3 id="friends-title">Приглашайте друзей и открывайте новые тарифы</h3>
+<p>Выберите оформление, напишите две фразы и добавьте музыку. Студия соберёт восьмисекундное приглашение с вашим QR-кодом. Скачайте MP4 для Stories или поделитесь картинкой и текстом.</p>
+<div class="ff-calc">
+<label for="paidFriends">Сколько друзей оплатили подписку? <output for="paidFriends">12</output></label>
+<input type="range" id="paidFriends" min="0" max="36" value="12" step="1">
+<div class="ff-tiers">
+<button type="button" data-friends="6" data-tier="Creator" data-rub="0"><b>6</b> Creator<span>Свои ключи</span></button>
+<button type="button" data-friends="12" data-tier="Pro" data-rub="500"><b>12</b> Pro<span>500 ₽ AI</span></button>
+<button type="button" data-friends="30" data-tier="Studio" data-rub="1500"><b>30</b> Studio<span>1 500 ₽ AI</span></button>
+</div>
+<div class="ff-result" aria-live="polite" aria-atomic="true"><strong id="rewardTitle"></strong><span id="rewardNext"></span><span id="rewardAI"></span></div>
+</div>
+<small>Передвиньте ползунок или выберите уровень. Это пример расчёта. В пилоте уровень действует, пока хватает активных подписок. QR-код в ролике открывает эту страницу.</small>
+<details><summary>Как считаются подписки и расходы на AI?</summary>
+Засчитываем прямые приглашения с полной оплатой месяца через Stripe или Creator на 30 дней через ЮKassa. Возвраты и открытые споры исключаются. У одного владельца учитывается одна активная организация.
+<br><br>Сначала тратятся бонусы, потом личные кредиты. Каждая потраченная сумма освобождает лимит через 30 дней. Потратили 400 ₽ на Pro и перешли на Studio? Останется 1 100 ₽ без учёта резервов. Бонусы не выводятся и не оплачивают счета по вашим ключам.
+<br><br>Автопродление Stripe сохраняется по умолчанию. Владелец может включить защиту в разделе оплаты. Проверьте статус продления в Stripe и закройте старые неоплаченные счета.</details>
+<script src="friends.js?v=1" defer></script></div>
+<video aria-label="Посмотреть пример приглашения" controls playsinline preload="none" poster="assets/ru-demo.jpg?v=2" width="720" height="1280" src="assets/ru-demo.mp4?v=2"></video>
 </section>
 <h3 class="key-guide">API-ключи и дополнительные расходы</h3>
     <div class="access-overview">
