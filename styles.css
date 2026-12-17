@@ -433,3 +433,9 @@ h2{font-size:clamp(25px,3vw,39px);letter-spacing:-.055em;margin:0}
  .site-header .nav nav a:last-child{grid-column:span 2;color:#ffb395}
 }
 @media(max-width:370px){.site-header .nav nav{font-size:12px}.site-header .nav{column-gap:5px}}
+.splice-screen img{inset:0}
+.splice-reel{position:relative}
+.splice-reel::before,.splice-reel::after{content:"";position:absolute;pointer-events:none}
+.splice-reel::before{left:50%;transform:translateX(-50%);width:var(--blend);inset-block:0;background:#ffb17c44;border-inline:1px solid #ffbc95}
+.splice-reel::after{left:var(--cursor);inset-block:-4px;width:3px;background:white;box-shadow:0 0 6px #000}
+.splice input[type=range]{display:block;height:36px;cursor:ew-resize;touch-action:pan-y}
